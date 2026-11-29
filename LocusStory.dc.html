@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locus — case study boards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  /* Locus' own language: indigo ink, terracotta accent, Source Sans, thin indigo rules */
+  .ls { --ink: #2C1C60; --accent: #E1592C; --rule: rgba(44, 28, 96, .45); --ease: cubic-bezier(.46,0,.09,.99);
+        background: #FFFFFF; color: var(--ink); font-family: 'Source Sans 3', 'Source Sans Pro', 'Assistant', 'Helvetica Neue', Arial, sans-serif;
+        overflow: hidden; }
+  .ls, .ls * { box-sizing: border-box; }
+  .ls h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0; line-height: 1.05; }
+  .ls h4 { font-weight: 700; margin: 0; line-height: 1.1; }
+  .ls p { margin: 0; }
+  .ls .h { font-size: clamp(30px, 3.1vw, 56px); display: flex; align-items: center; gap: .32em; }
+  .ls .sub { font-size: clamp(24px, 2.4vw, 44px); }
+  .ls .txt { font-size: clamp(16px, 1.3vw, 24px); line-height: 1.65; font-weight: 400; }
+  .ls .txt b { font-weight: 700; }
+  .ls .wrap { padding: 0 16px; }
+  .ls .sec { position: relative; margin-top: clamp(120px, 14vw, 240px); }
+
+  /* reveals */
+  .ls .m { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .ls .mi { display: block; transform: translateY(105%); transition: transform 1.15s var(--ease); }
+  .ls .in .mi, .ls .mi.in { transform: none; }
+  .ls .up { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform 1.2s var(--ease); }
+  .ls .in.up, .ls .in .up { opacity: 1; transform: none; }
+  .ls .arrow { clip-path: inset(100% 100% 0 0); transition: clip-path 1s var(--ease) .35s; }  /* the arrow unfolds from its tail */
+  .ls .in .arrow, .ls .arrow.in { clip-path: inset(0 0 0 0); }
+  /* box rules draw themselves */
+  .ls .rl { position: absolute; background: var(--rule); transition: transform 1.3s var(--ease); }
+  .ls .rl.s1 { transition: transform .6s cubic-bezier(.5,0,1,1); }
+  .ls .rl.s2 { transition: transform .9s cubic-bezier(0,0,.3,1) .6s; }
+  .ls .rl.hz { height: 1px; transform: scaleX(0); }
+  .ls .rl.vt { width: 1px; transform: scaleY(0); }
+  .ls .rl.from-l { transform-origin: left; } .ls .rl.from-r { transform-origin: right; }
+  .ls .rl.from-t { transform-origin: top; } .ls .rl.from-b { transform-origin: bottom; }
+  .ls .in > .rl.hz, .ls .in .rl.hz { transform: scaleX(1); }
+  .ls .in > .rl.vt, .ls .in .rl.vt { transform: scaleY(1); }
+  /* artifacts slide in from the page edge */
+  .ls .art { opacity: 0; transition: opacity 1s ease, transform 1.6s var(--ease); }
+  .ls .art.from-right { transform: translateX(40%) rotate(8deg); }
+  .ls .art.from-left { transform: translateX(-40%) rotate(-8deg); }
+  .ls .in .art, .ls .art.in { opacity: 1; transform: none; }
+  /* photos: clip from the top */
+  .ls .ph { overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.4s var(--ease); }
+  .ls .in .ph, .ls .ph.in { clip-path: inset(0 0 0 0); }
+  .ls .ph img { display: block; width: 100%; height: auto; transform: scale(1.08); transition: transform 1.8s var(--ease); }
+  .ls .in .ph img, .ls .ph.in img { transform: none; }
+  /* sitemap: the tree unfolds from the home page down */
+  .ls .tree { clip-path: inset(0 0 100% 0); transition: clip-path 2.2s var(--ease) .2s; }
+  .ls .in .tree { clip-path: inset(0 0 0 0); }
+  /* swatches grow */
+  .ls .sw { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); }
+  .ls .in .sw { transform: none; }
+  .ls .sw span { opacity: 0; transition: opacity .6s ease; }
+  .ls .in .sw span { opacity: 1; transition-delay: inherit; }
+
+  @media (max-width: 760px) {
+    .ls .two { grid-template-columns: 1fr !important; }
+    .ls .two > * { grid-column: auto !important; }
+    .ls .hide-m { display: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ls .mi, .ls .up, .ls .arrow, .ls .rl, .ls .art, .ls .ph, .ls .ph img, .ls .sw, .ls .sw span, .ls .tree { transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
+</helmet>
+
+<div class="ls" ref="{{ rootRef }}">
+
+  <!-- 01 · THE CONCEPT ------------------------------------------------ -->
+  <section class="sec wrap" style="margin-top: 0; padding-top: clamp(80px, 9vw, 160px);">
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <div data-l="" style="grid-column: 2 / span 6; position: relative; padding: 0 clamp(24px, 3vw, 56px) clamp(56px, 7vw, 120px) 0;">
+        <span class="rl vt from-t s1" style="right: 0; top: -40px; bottom: 0;"></span>
+        <span class="rl hz from-r s2" style="left: 0; right: 0; bottom: 0;"></span>
+        <h3 class="h"><span class="m"><span class="mi">The Concept</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <p class="txt up" style="margin-top: 1.2em; max-width: 34em; transition-delay: .25s;">A smart system for archaeologists supporting fieldwork through office research, enabling convenient find management and cross-referencing tied to geographic location.</p>
+      </div>
+    </div>
+    <div data-l="" class="hide-m" style="position: absolute; right: calc(-0.38 * clamp(140px, 14vw, 272px)); top: clamp(60px, 7vw, 120px); width: clamp(140px, 14vw, 272px);">
+      <img class="art from-right" src="./assets/locus/lamp.png" alt="Ancient oil lamp" style="display: block; width: 100%; height: auto;">
+    </div>
+  </section>
+
+  <!-- 02 · RESEARCH ---------------------------------------------------- -->
+  <section class="sec wrap">
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <div data-l="" style="grid-column: 6 / span 6; position: relative; padding: clamp(56px, 6vw, 100px) 0 clamp(56px, 6vw, 100px) clamp(24px, 3vw, 56px);">
+        <span class="rl hz from-r s1" style="left: 0; right: 0; top: 0;"></span>
+        <span class="rl vt from-t s2" style="left: 0; top: 0; bottom: -40px;"></span>
+        <h3 class="h"><span class="m"><span class="mi">Research</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <p class="txt up" style="margin-top: 1.2em; max-width: 30em; transition-delay: .25s;">Interviews with 3 active archaeologists from Tel Aviv University revealed three core pain points.</p>
+      </div>
+    </div>
+    <div data-l="" class="two" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(8px, 1vw, 16px); row-gap: 40px; margin-top: clamp(64px, 7vw, 120px);">
+      <figure style="margin: 0;"><div class="ph"><img src="./assets/locus/interview-ofer.webp" alt="Video call interview with Ofer Nave"></div><figcaption class="txt up" style="text-align: center; margin-top: .8em; transition-delay: .5s;">Interview with Ofer Nave</figcaption></figure>
+      <figure style="margin: 0;"><div class="ph" style="transition-delay: .12s;"><img src="./assets/locus/interview-maayan.webp" alt="Video call interview with Ma’ayan Reuven" style="transition-delay: .12s;"></div><figcaption class="txt up" style="text-align: center; margin-top: .8em; transition-delay: .62s;">Interview with Ma’ayan Reuven</figcaption></figure>
+      <figure style="margin: 0;"><div class="ph" style="transition-delay: .24s;"><img src="./assets/locus/interview-nimrod.webp" alt="Video call interview with Nimrod Katzir" style="transition-delay: .24s;"></div><figcaption class="txt up" style="text-align: center; margin-top: .8em; transition-delay: .74s;">Interview with Nimrod Katzir</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 03 · CURRENT SYSTEM -------------------------------------------- -->
+  <section class="sec wrap">
+    <div data-l="" class="two" style="display: grid; grid-template-columns: 1121fr 602fr; column-gap: clamp(16px, 2.4vw, 48px); align-items: start;">
+      <div class="ph"><img src="./assets/locus/system-card.webp" alt="The current internal locus card system"></div>
+      <div>
+        <div class="ph" style="transition-delay: .15s;"><img src="./assets/locus/system-map.webp" alt="A hand-drawn excavation map" style="transition-delay: .15s;"></div>
+        <p class="txt up" style="text-align: right; margin-top: 1em; transition-delay: .6s;">The current internal system and map</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · RESEARCH INSIGHTS ------------------------------------------ -->
+  <section class="sec wrap">
+    <div data-l="" class="hide-m" style="position: absolute; right: calc(-0.3 * clamp(150px, 15vw, 286px)); top: -20px; width: clamp(150px, 15vw, 286px);">
+      <img class="art from-right" src="./assets/locus/rosette.webp" alt="Carved stone rosette" style="display: block; width: 100%; height: auto;">
+    </div>
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <div data-l="" style="grid-column: 2 / span 6; position: relative; padding: 0 clamp(24px, 3vw, 56px) clamp(56px, 7vw, 120px) 0;">
+        <span class="rl vt from-t s1" style="right: 0; top: 0; bottom: 0;"></span>
+        <span class="rl hz from-r s2" style="left: 0; right: 0; bottom: 0;"></span>
+        <h3 class="h"><span class="m"><span class="mi">Research Insights</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <h4 class="sub" style="margin-top: .9em;"><span class="m"><span class="mi" style="transition-delay: .12s;">Pain 1</span></span></h4>
+        <p class="txt up" style="margin-top: .8em; max-width: 30em; transition-delay: .3s;"><b>Data-Map Disconnect</b> Existing tools (FileMaker/Excel) separate find data from maps, forcing screen toggling to grasp spatial context.</p>
+      </div>
+      <div data-l="" style="grid-column: 6 / span 6; position: relative; margin-top: clamp(56px, 6vw, 110px); padding: clamp(56px, 6vw, 100px) 0 clamp(56px, 7vw, 120px) clamp(24px, 3vw, 56px);">
+        <span class="rl hz from-r s1" style="left: 0; right: 0; top: 0;"></span>
+        <span class="rl vt from-t s2" style="left: 0; top: 0; bottom: 0;"></span>
+        <h4 class="sub"><span class="m"><span class="mi">Pain 2</span></span></h4>
+        <p class="txt up" style="margin-top: .8em; max-width: 28em; transition-delay: .25s;"><b>Lack of the Full Picture</b> Without real-time team data, archaeologists rely on intuition instead of a complete database.</p>
+      </div>
+      <div data-l="" style="grid-column: 2 / span 6; position: relative; margin-top: clamp(40px, 5vw, 90px); padding: clamp(56px, 6vw, 100px) clamp(24px, 3vw, 56px) clamp(56px, 7vw, 120px) 0;">
+        <span class="rl hz from-l s1" style="left: 0; right: 0; top: 0;"></span>
+        <span class="rl vt from-t s2" style="right: 0; top: 0; bottom: 0;"></span>
+        <h4 class="sub"><span class="m"><span class="mi">Pain 3</span></span></h4>
+        <p class="txt up" style="margin-top: .8em; max-width: 30em; transition-delay: .25s;"><b>Artificial Hierarchy</b> Rigid grid systems override the actual locus/room context required for analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · VALUES ------------------------------------------------------- -->
+  <section class="sec wrap">
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <div data-l="" style="grid-column: 2 / span 10;">
+        <h3 class="h"><span class="m"><span class="mi">Values</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <p style="margin-top: .9em; font-size: clamp(24px, 2.6vw, 48px); line-height: 1.6;">
+          <sc-for list="{{ values1 }}" as="v" hint-placeholder-count="5"><span class="m" style="display: inline-block; vertical-align: top;"><span class="mi" style="transition-delay: {{ v.d }};">{{ v.t }}</span></span></sc-for>
+          <br><span style="display: inline-block; width: 1.2em;"></span>
+          <sc-for list="{{ values2 }}" as="v" hint-placeholder-count="4"><span class="m" style="display: inline-block; vertical-align: top;"><span class="mi" style="transition-delay: {{ v.d }};">{{ v.t }}</span></span></sc-for>
+        </p>
+      </div>
+    </div>
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; align-items: end; margin-top: clamp(40px, 6vw, 110px);">
+      <div data-l="" class="hide-m" style="grid-column: 1 / span 4; margin-left: calc(-16px - 0.22 * clamp(170px, 18vw, 300px));">
+        <img class="art from-left" src="./assets/locus/jug.png" alt="Painted ancient jug" style="display: block; width: clamp(170px, 18vw, 300px); height: auto;">
+      </div>
+      <div data-l="" style="grid-column: 7 / span 5; padding-bottom: clamp(40px, 8vw, 180px);">
+        <h3 class="h"><span class="m"><span class="mi">Guiding Principle</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <p class="txt up" style="margin-top: 1.1em; transition-delay: .25s;"><b>Context First</b><br>Archaeology is a profession of context. Every artifact gains meaning only when viewed within its space, stratum, and time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · DESIGN DECISIONS -------------------------------------------- -->
+  <section class="sec">
+    <div class="wrap two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <h3 data-l="" class="h" style="grid-column: 2 / span 10; margin-bottom: clamp(40px, 4vw, 72px);"><span class="m"><span class="mi">Design Decisions</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+    </div>
+    <div data-l="" class="two" style="position: relative; display: grid; grid-template-columns: 1fr 1fr;">
+      <span class="rl hz from-l" style="left: 0; right: 0; top: 0;"></span>
+      <span class="rl hz from-l" style="left: 0; right: 0; top: 50%;"></span>
+      <span class="rl hz from-l" style="left: 0; right: 0; bottom: 0;"></span>
+      <span class="rl vt from-t hide-m" style="left: 50%; top: 0; bottom: 0;"></span>
+      <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="4">
+        <div style="padding: clamp(32px, 3vw, 56px) clamp(24px, 4vw, 80px) clamp(40px, 4vw, 72px) {{ d.pl }};">
+          <h4 class="sub"><span class="m"><span class="mi" style="transition-delay: {{ d.d }};">{{ d.n }}</span></span></h4>
+          <p class="txt up" style="margin-top: .8em; max-width: 30em; transition-delay: {{ d.d2 }};"><b>{{ d.t }}</b><br>{{ d.x }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 07 · STYLE GUIDE --------------------------------------------------- -->
+  <section class="sec" style="margin-bottom: 0;">
+    <div class="two" style="display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;">
+      <div data-l="" class="wrap" style="padding-top: clamp(48px, 5vw, 100px); padding-bottom: 48px; padding-left: calc(100% / 6 + 8px);">
+        <h3 class="h"><span class="m"><span class="mi">Style Guide</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+        <img class="up" src="./assets/locus/type-specimen.png" alt="Type specimens: Ezer Meoded bold for titles, Ezer Meoded regular for body text, Kav16 regular for tags" style="display: block; width: min(100%, 630px); height: auto; margin-top: clamp(40px, 5vw, 96px); transition-delay: .3s;">
+      </div>
+      <div data-l="" style="display: flex; flex-direction: column;">
+        <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="6">
+          <div class="sw" style="flex: {{ s.f }}; min-height: {{ s.min }}; background: {{ s.c }}; transition-delay: {{ s.d }}; display: flex; align-items: flex-end; padding: 14px 24px;">
+            <span style="font-size: 18px; color: {{ s.ink }};">{{ s.hex }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <!-- 08 · ICONS · TAGS · MAPS ---------------------------------------- -->
+  <section class="sec wrap">
+    <div data-l="" class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; row-gap: 64px; align-items: start;">
+      <div style="grid-column: 2 / span 4;">
+        <div>
+          <h3 class="h"><span class="m"><span class="mi">Icons</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+          <img class="up" src="./assets/locus/icons.png" alt="Icon set: profile, settings, add, edit, search, view, expand, 3D, primary add button and the Locus arrow" style="display: block; width: min(100%, 430px); height: auto; margin-top: clamp(32px, 3vw, 56px); transition-delay: .25s;">
+        </div>
+        <div style="margin-top: clamp(64px, 6vw, 110px);">
+          <h3 class="h"><span class="m"><span class="mi">Tags</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+          <img class="up" src="./assets/locus/tags.png" alt="Tag styles: outlined category tags and filled period and location tags" style="display: block; width: min(100%, 610px); height: auto; margin-top: clamp(32px, 3vw, 56px); transition-delay: .25s;">
+        </div>
+      </div>
+      <div style="grid-column: 7 / span 6;">
+        <div>
+          <h3 class="h"><span class="m"><span class="mi">Maps</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+          <img class="up" src="./assets/locus/map-flat.webp" alt="Flat site map with numbered rooms" style="display: block; width: 100%; height: auto; margin-top: clamp(32px, 3vw, 56px); transition-delay: .25s;">
+          <img class="up" src="./assets/locus/map-3d.webp" alt="3D site map with numbered rooms" style="display: block; width: 100%; height: auto; margin-top: 24px; transition-delay: .25s;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · SITEMAP -------------------------------------------------------- -->
+  <section class="sec wrap">
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <h3 data-l="" class="h" style="grid-column: 2 / span 10; margin-bottom: clamp(40px, 4vw, 80px);"><span class="m"><span class="mi">Sitemap</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+    </div>
+    <div data-l="">
+      <div class="up" style="max-width: 1600px; margin: 0 auto; transition-delay: .2s;"><img src="./assets/locus/sitemap.png" alt="Sitemap: home leads to new find, events, Israel archive, cross-references and my area, each with their sub-pages" style="display: block; width: 100%; height: auto;"></div>
+    </div>
+  </section>
+
+  <!-- 10 · SCREENS -------------------------------------------------------- -->
+  <section class="sec wrap" style="padding-bottom: clamp(80px, 9vw, 160px);">
+    <div class="two" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px;">
+      <h3 data-l="" class="h" style="grid-column: 2 / span 10; margin-bottom: clamp(40px, 4vw, 80px);"><span class="m"><span class="mi">Screens</span></span><svg class="arrow" width="0.875em" height="0.786em" viewBox="0 0 49 44" aria-hidden="true" style="flex: none;"><path d="M48.3683 0.510055L47.0425 12.0004L29.9187 10.0806C28.8091 9.95913 26.2369 9.75003 24.8674 9.92645L18.2125 10.4035L18.0444 10.4038L23.8078 16.7007L46.8585 39.8574L44.6696 41.8195L42.271 43.8893L19.2208 20.9472L13.3898 14.5019L13.3566 14.6672L12.1449 21.1114C11.8118 22.4334 11.7338 24.9689 11.7364 26.0673L11.7766 42.9969L0.010821 43.0227L4.04907e-05 38.4806C1.25935 37.9245 3.94586 36.7377 4.61741 36.4059C5.28895 36.0741 5.45462 35.0579 5.45351 34.5872L5.43038 24.8423C5.08794 22.2004 5.83818 19.6139 6.25609 18.6467L9.11851 10.1343L9.17695 9.96901L11.424 7.75085L13.9238 5.7964L14.0918 5.763L23.021 3.91011C24.0456 3.60231 26.7507 3.15871 29.3827 3.78885L39.235 4.89046C39.7057 4.93898 40.7562 4.89539 41.1665 4.27511C41.5768 3.65483 43.0753 1.16578 43.7784 -0.000191582L48.3683 0.510055Z" fill="#E1592C"/></svg></h3>
+    </div>
+    <div class="two" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.6vw, 48px); max-width: 1500px; margin: 0 auto;">
+      <sc-for list="{{ screens }}" as="sc" hint-placeholder-count="6">
+        <div data-l=""><img class="up" src="{{ sc.src }}" alt="{{ sc.alt }}" decoding="async" style="display: block; width: 100%; height: auto; transition-delay: {{ sc.d }};"></div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // a re-render rewrites class attributes: put back the reveals that already happened
+  componentDidUpdate() {
+    if (this._root) this._root.querySelectorAll('[data-l]:not(.in)').forEach((n) => { if (n._rvIn) n.classList.add('in'); });
+  }
+  componentDidMount() {
+    // opened on its own (outside the project page)? show the way in from the home page
+    let inCase = false; for (let n = this._root; n; n = n.parentNode || n.host) { if (n.classList && n.classList.contains('cs')) { inCase = true; break; } }
+    if (window.self !== window.top && document.querySelector('.cs')) inCase = true;
+    if (this._root && !inCase && !this._homeLink) {
+      const a = document.createElement('a'); a.href = './Portfolio v2.dc.html'; a.textContent = '← Open from the portfolio home';
+      a.setAttribute('style', 'position:fixed;top:16px;left:16px;z-index:999;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;');
+      document.body.appendChild(a); this._homeLink = a;
+    }
+    this._io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { (en.target._rvFor ? en.target._rvFor.concat(en.target._rvSelf ? [en.target] : []) : [en.target]).forEach((n) => { n._rvIn = true; n.classList.add('in'); }); this._io.unobserve(en.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    if (this._root) this._root.querySelectorAll('[data-l]').forEach((n) => { const cp = getComputedStyle(n).clipPath; const t = cp && cp !== 'none' && n.parentElement ? n.parentElement : n; if (t !== n) { const l = t._rvFor || (t._rvFor = []); if (!l.includes(n)) l.push(n); } else t._rvSelf = true; this._io.observe(t); });
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() {
+    const pipe = (arr, base) => arr.map((t, i) => ({ t: (i ? ' | ' : '') + t, d: (base + i * 0.07).toFixed(2) + 's' }));
+    const decisions = [
+      ['Decision 1', 'Map as Primary Navigation', 'Clicking a room leads directly to all related data.'],
+      ['Decision 2', 'Real-Time Visualization', 'Live find distribution by locus, period, and artifact type, updating with every new entry.'],
+      ['Decision 3', 'Rooms as Core Units', 'Data is organized around room units. The grid serves purely as an optional visual overlay.'],
+      ['Decision 4', 'AI Entry', 'A single photo triggers AI analysis that auto-fills fields like type, period, material, and dimensions.'],
+    ].map((d, i) => ({ n: d[0], t: d[1], x: d[2], d: (0.3 + i * 0.12).toFixed(2) + 's', d2: (0.45 + i * 0.12).toFixed(2) + 's', pl: i % 2 ? 'clamp(24px, 8vw, 150px)' : 'calc(100% / 6 + 8px)' }));
+    const swatches = [['2C1C60', 3, '#FFFFFF'], ['E1592C', 2, '#FFFFFF'], ['FCFBF8', 1, '#2C1C60'], ['FFF9F1', 1, '#2C1C60'], ['F0EDE6', 1, '#2C1C60'], ['E9E5DA', 1, '#2C1C60']]
+      .map((s, i) => ({ hex: s[0], c: '#' + s[0], f: s[1], min: (s[1] * 52) + 'px', ink: s[2], d: (0.1 + i * 0.09).toFixed(2) + 's' }));
+    return {
+      rootRef: (el) => { if (el) this._root = el; },
+      values1: pipe(['Accurate', 'Convenient', 'Transparent', 'Real-Time', 'Efficient'], 0.2),
+      values2: pipe(['Collaborative', 'Contextual', 'Innovative', 'Empowering'], 0.55),
+      decisions, swatches,
+      screens: [
+        ['ui-1', 'My area: tasks and room map'], ['ui-2', 'Site map with updates, weather and latest find'], ['ui-3', 'Find page'],
+        ['ui-4', 'Finds list with filters'], ['ui-5', 'Events and conferences'], ['ui-6', 'Israel archive gallery'],
+      ].map((x, i) => ({ src: './assets/locus/' + x[0] + '.webp', alt: x[1], d: ((i % 2) * 0.1).toFixed(2) + 's' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

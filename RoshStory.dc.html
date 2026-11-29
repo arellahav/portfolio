@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosh — brand boards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600;700&display=swap');
+  /* Rosh's own language: cream paper, pink headings, orange / blue / pink fruit, white logo on colour */
+  .rs { --pink: #ED2756; --orange: #F68B23; --blue: #3F58A7; --cream: #FFFBF2; --ink: #111111; --ease: cubic-bezier(.46,0,.09,.99); --pop: cubic-bezier(.34,1.56,.64,1);
+        background: transparent; color: var(--ink); font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
+  .rs, .rs * { box-sizing: border-box; }
+  .rs h3, .rs p { margin: 0; }
+  .rs .wrap { padding: 0 16px; }
+  .rs .sec { position: relative; margin-top: clamp(120px, 14vw, 240px); }
+  .rs .eyebrow { font-weight: 700; font-size: clamp(16px, 1.2vw, 22px); color: var(--pink); text-align: right; letter-spacing: -0.005em; padding-right: clamp(16px, calc(2.7vw - 16px), 36px); }
+  .rs .h { font-weight: 700; font-size: clamp(26px, 2.2vw, 40px); color: var(--pink); letter-spacing: -0.015em; line-height: 1.05; }
+  .rs .txt { font-weight: 300; font-size: clamp(15px, 1.1vw, 20px); line-height: 1.5; }
+  .rs .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 8px; }
+
+  /* reveals */
+  .rs .m { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+  .rs .mi { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
+  .rs .in .mi { transform: none; }
+  .rs .up { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform 1.1s var(--ease); }
+  .rs .in .up, .rs .in.up { opacity: 1; transform: none; }
+  /* logo board: construction lines draw, then the logo lands */
+  .rs .cl { stroke: #111; stroke-width: 1.4; fill: none; opacity: 0; transition: opacity .9s ease .3s; }
+  .rs .in .cl { opacity: 1; }
+  .rs .logo-img { opacity: 0; transition: opacity 1s ease .1s; }
+  .rs .in .logo-img { opacity: 1; }
+  .rs .cl-lbl { opacity: 0; transition: opacity .9s ease .3s; }
+  .rs .in .cl-lbl { opacity: 1; }
+  .rs .corner { position: absolute; right: clamp(32px, 2.7vw, 52px); padding-right: 0; top: clamp(16px, 1.9vw, 30px); margin: 0; z-index: 2; }
+  /* palette: colour fields rise, the white bar slides across */
+  .rs .sw { transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s var(--ease); }
+  .rs .in .sw { transform: none; }
+  .rs .bar { transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) .6s; }
+  .rs .in .bar { transform: none; }
+  .rs .hex { opacity: 0; transition: opacity .6s ease .9s; }
+  .rs .in .hex { opacity: 1; }
+  /* fruit pops in one by one */
+  .rs .fruit { opacity: 0; transform: translateY(18px) scale(.4); transition: opacity .35s ease, transform .7s var(--pop); }
+  .rs .in .fruit { opacity: 1; transform: none; }
+  /* patterns / packaging */
+  .rs .ph { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease); }
+  .rs .in .ph { clip-path: inset(0 0 0 0); }
+  .rs .ph img { display: block; width: 100%; height: auto; transform: scale(1.12); transition: transform 1.8s var(--ease); }
+  .rs .in .ph img { transform: none; }
+  .rs .sticker { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform 1.1s var(--ease); }
+  .rs .in .sticker { opacity: 1; transform: none; }
+  .rs .can { opacity: 0; transform: translateY(80px); transition: opacity .8s ease, transform 1.3s var(--ease); }
+  .rs .in .can { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) { .rs .two { grid-template-columns: 1fr !important; } .rs .two > * { grid-column: auto !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rs .mi, .rs .up, .rs .cl, .rs .logo-img, .rs .cl-lbl, .rs .sw, .rs .bar, .rs .hex, .rs .fruit, .rs .ph, .rs .ph img, .rs .sticker, .rs .can { transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
+</helmet>
+
+<div class="rs" ref="{{ rootRef }}">
+
+  <!-- BRAND VALUES ------------------------------------------------------- -->
+  <section class="sec wrap" style="margin-top: 0; padding-top: clamp(80px, 9vw, 160px);">
+    <p data-r="" class="eyebrow"><span class="m"><span class="mi">Brand Positioning &amp; Strategy</span></span></p>
+    <div class="grid12 two" style="margin-top: clamp(40px, 4vw, 80px);">
+      <div data-r="" style="grid-column: 1 / span 9;">
+        <h3 class="h"><span class="m"><span class="mi">Brand Values</span></span></h3>
+        <div style="margin-top: clamp(24px, 2.4vw, 44px);">
+          <sc-for list="{{ values }}" as="v" hint-placeholder-count="5">
+            <p class="txt up" style="transition-delay: {{ v.d }};"><b style="font-weight: 700;">{{ v.k }}</b>&nbsp;&nbsp;{{ v.t }}</p>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO GUIDELINES (on pink) ------------------------------------------- -->
+  <section data-r="" class="sec" style="background: var(--pink); position: relative;">
+    <p class="eyebrow corner cl-lbl" style="color: #FFFFFF;">Logo Guidelines</p>
+    <svg viewBox="0 0 1920 1080" style="display: block; width: 100%; height: auto;" role="img" aria-label="Rosh logo construction: the wordmark sits on a slanted grid with X and 2X spacing">
+      <line class="cl" pathLength="1" x1="0" y1="280.5" x2="1920" y2="280.5"></line>
+      <line class="cl" pathLength="1" x1="1920" y1="796.5" x2="0" y2="796.5"></line>
+      <line class="cl" pathLength="1" x1="632.5" y1="91" x2="632.5" y2="989"></line>
+      <line class="cl" pathLength="1" x1="1309.5" y1="91" x2="1309.5" y2="989"></line>
+      <line class="cl" pathLength="1" x1="780" y1="107" x2="546" y2="983"></line>
+      <line class="cl" pathLength="1" x1="1345" y1="92" x2="1178" y2="983"></line>
+      <line class="cl" pathLength="1" x1="980" y1="243.5" x2="1075" y2="243.5"></line>
+      <image class="logo-img" href="./assets/rosh/logo-white.png" x="610.5" y="253" width="695.5" height="545.5"></image>
+      <text class="cl-lbl" x="1028" y="234" text-anchor="middle" fill="#111" style="font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: 30px;">X</text>
+      <text class="cl-lbl" x="1286" y="192" text-anchor="middle" fill="#111" style="font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: 30px;">2X</text>
+    </svg>
+  </section>
+
+  <!-- THE LOGO · GUIDELINES · MINIMUM SIZE --------------------------------- -->
+  <section class="sec wrap">
+    <p data-r="" class="eyebrow"><span class="m"><span class="mi">Logo Guidelines</span></span></p>
+    <div class="grid12 two" style="row-gap: clamp(48px, 5vw, 90px); margin-top: clamp(40px, 4vw, 80px);">
+      <div data-r="" style="grid-column: 1 / span 6;">
+        <h3 class="h"><span class="m"><span class="mi">The Logo</span></span></h3>
+        <p class="txt up" style="margin-top: .6em; transition-delay: .2s;">Derived directly from the brand’s “Tel Avivian” value.</p>
+      </div>
+      <div data-r="" style="grid-column: 1 / span 6;">
+        <h3 class="h"><span class="m"><span class="mi">Guidelines</span></span></h3>
+        <p class="txt up" style="margin-top: .6em; transition-delay: .2s;">The logo will always appear in white on a solid color background or a pattern.</p>
+      </div>
+      <div data-r="" style="grid-column: 1 / span 6;">
+        <h3 class="h"><span class="m"><span class="mi">Minimum Size</span></span></h3>
+        <p class="txt up" style="margin-top: .6em; transition-delay: .2s;">Print: 90 degrees, 30 mm width.<br>Digital: Without 90 degrees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR PALETTE · TYPE ------------------------------------------------- -->
+  <section class="sec">
+    <div data-r="" style="position: relative;">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); height: clamp(260px, 32.5vw, 624px);">
+        <div class="sw" style="background: var(--orange); position: relative;"><span class="hex" style="position: absolute; left: 4%; bottom: 6%; color: #fff; font-weight: 700; font-size: clamp(13px, 3.4vw, 64px);">#F68B23</span></div>
+        <div class="sw" style="background: var(--blue); position: relative; transition-delay: .1s;"><span class="hex" style="position: absolute; left: 4%; bottom: 6%; color: #fff; font-weight: 700; font-size: clamp(13px, 3.4vw, 64px);">#3F58A7</span></div>
+        <div class="sw" style="background: var(--pink); position: relative; transition-delay: .2s;"><span class="hex" style="position: absolute; left: 4%; bottom: 6%; color: #fff; font-weight: 700; font-size: clamp(13px, 3.4vw, 64px);">#ED2756</span></div>
+      </div>
+      <div class="bar" style="position: absolute; left: 20.8%; width: 59.2%; top: 39.6%; height: 21.2%; background: #FFFFFF; display: flex; align-items: flex-end; padding: 0 0 1.2% 1%;">
+        <span class="hex" style="color: var(--pink); font-weight: 700; font-size: clamp(13px, 3.4vw, 64px); line-height: 1;">#FFFFFF</span>
+      </div>
+      <p class="eyebrow corner hex" style="color: #FFFFFF;">Color Palette</p>
+    </div>
+    <div data-r="" style="display: grid; grid-template-columns: repeat(3, 1fr); padding: clamp(40px, 5vw, 90px) 0 0; text-align: center;">
+      <sc-for list="{{ faces }}" as="f" hint-placeholder-count="3">
+        <figure class="up" style="margin: 0; transition-delay: {{ f.d }};"><img src="{{ f.src }}" alt="{{ f.alt }}" style="height: clamp(137px, 16.1vw, 308px); width: auto;"></figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PATTERNS --------------------------------------------------------------- -->
+  <section class="sec">
+    <p data-r="" class="eyebrow wrap"><span class="m"><span class="mi">patterns</span></span></p>
+    <div data-r="" class="wrap" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 1vw; margin-top: clamp(32px, 3vw, 60px);">
+      <sc-for list="{{ fruits }}" as="fr" hint-placeholder-count="12">
+        <img class="fruit" src="{{ fr.src }}" alt="" style="width: {{ fr.w }}; height: auto; transition-delay: {{ fr.d }};">
+      </sc-for>
+    </div>
+    <div data-r="" style="display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(48px, 4vw, 72px);">
+      <sc-for list="{{ patterns }}" as="pt" hint-placeholder-count="3">
+        <div class="ph" style="transition-delay: {{ pt.d }};"><img src="{{ pt.src }}" alt="{{ pt.alt }}" style="transition-delay: {{ pt.d }};"></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PACKAGING -------------------------------------------------------------- -->
+  <section class="sec wrap" style="padding-bottom: clamp(80px, 9vw, 160px);">
+    <p data-r="" class="eyebrow"><span class="m"><span class="mi">Packaging design</span></span></p>
+    <div data-r="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 60px); margin-top: clamp(40px, 4vw, 80px); align-items: end;">
+      <sc-for list="{{ packs }}" as="pk" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 4vw, 70px);">
+          <img class="sticker" src="{{ pk.sticker }}" alt="{{ pk.sAlt }}" style="width: min(100%, clamp(120px, 14vw, 270px)); height: auto; transition-delay: {{ pk.d1 }};">
+          <img class="can" src="{{ pk.can }}" alt="{{ pk.cAlt }}" style="width: min(100%, 520px); height: auto; transition-delay: {{ pk.d2 }};">
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // a re-render rewrites class attributes: put back the reveals that already happened
+  componentDidUpdate() {
+    if (this._root) this._root.querySelectorAll('[data-r]:not(.in)').forEach((n) => { if (n._rvIn) n.classList.add('in'); });
+  }
+  componentDidMount() {
+    // opened on its own (outside the project page)? show the way in from the home page
+    let inCase = false; for (let n = this._root; n; n = n.parentNode || n.host) { if (n.classList && n.classList.contains('cs')) { inCase = true; break; } }
+    if (window.self !== window.top && document.querySelector('.cs')) inCase = true;
+    if (this._root && !inCase && !this._homeLink) {
+      const a = document.createElement('a'); a.href = './Portfolio v2.dc.html'; a.textContent = '← Open from the portfolio home';
+      a.setAttribute('style', 'position:fixed;top:16px;left:16px;z-index:999;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;');
+      document.body.appendChild(a); this._homeLink = a;
+    }
+    this._io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { (en.target._rvFor ? en.target._rvFor.concat(en.target._rvSelf ? [en.target] : []) : [en.target]).forEach((n) => { n._rvIn = true; n.classList.add('in'); }); this._io.unobserve(en.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    if (this._root) this._root.querySelectorAll('[data-r]').forEach((n) => { const cp = getComputedStyle(n).clipPath; const t = cp && cp !== 'none' && n.parentElement ? n.parentElement : n; if (t !== n) { const l = t._rvFor || (t._rvFor = []); if (!l.includes(n)) l.push(n); } else t._rvSelf = true; this._io.observe(t); });
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() {
+    const fruitW = [228, 294, 240, 233, 232, 293, 510, 269, 367, 138, 136, 237];
+    return {
+      rootRef: (el) => { if (el) this._root = el; },
+      values: [
+        ['Joyful', 'Fun, liberated, and carefree.'], ['Frozen', 'A refreshing chill right under the sun.'],
+        ['Alcoholic', 'An alcoholic ice pop in three flavors.'], ['Beach', 'Born for the beach.'], ['Tel Avivi', 'Cool and at eye level.'],
+      ].map((v, i) => ({ k: v[0], t: v[1], d: (0.25 + i * 0.1).toFixed(2) + 's' })),
+      faces: [['type-1', 'Narkis Block'], ['type-2', 'Rivka'], ['type-3', 'Korbo']]
+        .map((f, i) => ({ src: './assets/rosh/' + f[0] + '.png', alt: 'Typeface ' + f[1], d: (i * 0.12).toFixed(2) + 's' })),
+      fruits: fruitW.map((w, i) => ({ src: './assets/rosh/fruit-' + (i + 1) + '.png', w: (w / 37.76).toFixed(2) + '%', d: (i * 0.06).toFixed(2) + 's' })),
+      patterns: ['Tequila: pineapple, mango and chili', 'Arak: watermelon, peach and mint', 'Gin: plum, berries, strawberry and lychee']
+        .map((a, i) => ({ src: './assets/rosh/pattern-' + (i + 1) + '.webp?v=2', alt: 'Pattern — ' + a, d: (i * 0.15).toFixed(2) + 's' })),
+      packs: [['Tequila 16%', 'Tequila pineapple, mango and chili'], ['Arak 16%', 'Arak watermelon, peach and mint'], ['Gin 16%', 'Gin plum, berries, strawberry and lychee']]
+        .map((a, i) => ({ sticker: './assets/rosh/sticker-' + (i + 1) + '.png', can: './assets/rosh/can-' + (i + 1) + '.webp', sAlt: 'Lid sticker — ' + a[0], cAlt: 'Ice pop wrapper — ' + a[1],
+          d1: (i * 0.35).toFixed(2) + 's', d2: (i * 0.35 + 0.15).toFixed(2) + 's' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

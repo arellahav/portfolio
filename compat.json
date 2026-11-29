@@ -1,0 +1,329 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "בניית תיק עבודות",
+  "entry": "Portfolio v2.dc.html",
+  "pages": [
+    {
+      "path": "Portfolio v2.dc.html",
+      "title": "Portfolio v2",
+      "kind": "page",
+      "name": "Portfolio v2"
+    },
+    {
+      "path": "Portfolio.dc.html",
+      "title": "Portfolio",
+      "kind": "page",
+      "name": "Portfolio (v1 backup)"
+    },
+    {
+      "path": "Project v2 - Locus.dc.html",
+      "title": "Project v2 - Locus",
+      "kind": "page",
+      "name": "Project v2 - Locus"
+    },
+    {
+      "path": "Project v2 - Wearher.dc.html",
+      "title": "Project v2 - Wearher",
+      "kind": "page",
+      "name": "Project v2 - Wearher"
+    },
+    {
+      "path": "Project v2 - Aura.dc.html",
+      "title": "Project v2 - Aura",
+      "kind": "page",
+      "name": "Project v2 - Aura"
+    },
+    {
+      "path": "Project v2 - Rosh.dc.html",
+      "title": "Project v2 - Rosh",
+      "kind": "page",
+      "name": "Project v2 - Rosh"
+    },
+    {
+      "path": "Project v2 - My Brilliant Friend.dc.html",
+      "title": "Project v2 - My Brilliant Friend",
+      "kind": "page",
+      "name": "Project v2 - My Brilliant Friend"
+    },
+    {
+      "path": "Project v2 - We Didnt Know.dc.html",
+      "title": "Project v2 - We Didnt Know",
+      "kind": "page",
+      "name": "Project v2 - We Didnt Know"
+    },
+    {
+      "path": "Project v2 - Choosing Angles.dc.html",
+      "title": "Project v2 - Choosing Angles",
+      "kind": "page",
+      "name": "Project v2 - Choosing Angles"
+    },
+    {
+      "path": "Project v2 - DAD.dc.html",
+      "title": "D&AD ’08 — Arel Lahav",
+      "kind": "page",
+      "name": "Project v2 - D&AD ’08"
+    },
+    {
+      "path": "CaseV2.dc.html",
+      "title": "Case study",
+      "kind": "component",
+      "name": "CaseV2 (project page template)"
+    },
+    {
+      "path": "LocusStory.dc.html",
+      "title": "Locus — case study boards",
+      "kind": "component",
+      "name": "LocusStory (Locus boards, live)"
+    },
+    {
+      "path": "RoshStory.dc.html",
+      "title": "Rosh — brand boards",
+      "kind": "component",
+      "name": "RoshStory (Rosh boards, live)"
+    },
+    {
+      "path": "WearherStory.dc.html",
+      "title": "Wearher — case study boards",
+      "kind": "component",
+      "name": "WearherStory (Wearher boards, live)"
+    },
+    {
+      "path": "AuraStory.dc.html",
+      "title": "Aura — flows and design system",
+      "kind": "component",
+      "name": "AuraStory (Aura, live)"
+    },
+    {
+      "path": "MbfStory.dc.html",
+      "title": "My Brilliant Friend — boards",
+      "kind": "component",
+      "name": "MbfStory (My Brilliant Friend, live)"
+    },
+    {
+      "path": "WdkStory.dc.html",
+      "title": "We Didn’t Know — typography & colour",
+      "kind": "component",
+      "name": "WdkStory (We Didn’t Know, live)"
+    },
+    {
+      "path": "DadStory.dc.html",
+      "title": "D&AD ’08 — storyboard",
+      "kind": "component",
+      "name": "DadStory (D&AD ’08, live)"
+    },
+    {
+      "path": "Work.dc.html",
+      "title": "Work",
+      "kind": "page"
+    },
+    {
+      "path": "Project - Wearher.dc.html",
+      "title": "Project - Wearher",
+      "kind": "page"
+    },
+    {
+      "path": "Project - We Didnt Know.dc.html",
+      "title": "Project - We Didnt Know",
+      "kind": "page"
+    },
+    {
+      "path": "Project - Rosh.dc.html",
+      "title": "Project - Rosh",
+      "kind": "page"
+    },
+    {
+      "path": "Project - My Brilliant Friend.dc.html",
+      "title": "Project - My Brilliant Friend",
+      "kind": "page"
+    },
+    {
+      "path": "Project - Locus.dc.html",
+      "title": "Project - Locus",
+      "kind": "page"
+    },
+    {
+      "path": "Project - Choosing Angles.dc.html",
+      "title": "Project - Choosing Angles",
+      "kind": "page"
+    },
+    {
+      "path": "Project - Aura.dc.html",
+      "title": "Project - Aura",
+      "kind": "page"
+    },
+    {
+      "path": "export/index.html",
+      "title": "index",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-aura.html",
+      "title": "project-aura",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-choosing-angles.html",
+      "title": "project-choosing-angles",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-locus.html",
+      "title": "project-locus",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-my-brilliant-friend.html",
+      "title": "project-my-brilliant-friend",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-rosh.html",
+      "title": "project-rosh",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-we-didnt-know.html",
+      "title": "project-we-didnt-know",
+      "kind": "page"
+    },
+    {
+      "path": "export/project-wearher.html",
+      "title": "project-wearher",
+      "kind": "page"
+    },
+    {
+      "path": "export/work.html",
+      "title": "work",
+      "kind": "page"
+    },
+    {
+      "path": "scratch/raw-video-check.html",
+      "title": "raw-video-check",
+      "kind": "plain"
+    },
+    {
+      "path": "scratch/video-view.html",
+      "title": "video-view",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/index.html",
+      "title": "index",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-aura.html",
+      "title": "project-aura",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-choosing-angles.html",
+      "title": "project-choosing-angles",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-locus.html",
+      "title": "project-locus",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-my-brilliant-friend.html",
+      "title": "project-my-brilliant-friend",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-rosh.html",
+      "title": "project-rosh",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-we-didnt-know.html",
+      "title": "project-we-didnt-know",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/project-wearher.html",
+      "title": "project-wearher",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/Untitled.html",
+      "title": "VLC generated playlist",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/work.html",
+      "title": "work",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend 1a1b12dd776d)",
+  "createdAt": "2026-11-28T17:24:06.750Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/4da33fdd-1d0d-46ee-96fd-3f152ed83a5a",
+    "projectId": "4da33fdd-1d0d-46ee-96fd-3f152ed83a5a",
+    "exportedAt": "2026-11-28T17:24:06.750Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 30,
+      "ok": 21,
+      "partial": 9,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "external_blocked",
+        "path": "export/project-aura.html",
+        "text": "https://player.vimeo.com/video/1213511094?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0\nhttps://player.vimeo.com/video/1213512947?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "export/project-locus.html",
+        "text": "https://player.vimeo.com/video/1213192092?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "export/project-wearher.html",
+        "text": "https://player.vimeo.com/video/1213233597?loop=1&amp;muted=1&amp;autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Project - Aura.dc.html",
+        "text": "https://player.vimeo.com/video/1213511094?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0\nhttps://player.vimeo.com/video/1213512947?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Project - Locus.dc.html",
+        "text": "https://player.vimeo.com/video/1213192092?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Project - Wearher.dc.html",
+        "text": "https://player.vimeo.com/video/1213233597?loop=1&amp;muted=1&amp;autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "uploads/project-aura.html",
+        "text": "https://player.vimeo.com/video/1213511094?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0\nhttps://player.vimeo.com/video/1213512947?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "uploads/project-locus.html",
+        "text": "https://player.vimeo.com/video/1213192092?loop=1&muted=1&autoplay=0&title=0&byline=0&portrait=0&controls=0"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "uploads/project-wearher.html",
+        "text": "https://player.vimeo.com/video/1213233597?loop=1&amp;muted=1&amp;autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0"
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Brilliant Friend — boards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-variable.ttf') format('truetype-variations'), url('./fonts/inter-variable.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  .mb { --ease: cubic-bezier(.46,0,.09,.99); color: #111; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
+  .mb, .mb * { box-sizing: border-box; }
+  .mb p, .mb h3, .mb figure { margin: 0; }
+  .mb .sec { position: relative; margin-top: clamp(110px, 12vw, 220px); }
+  .mb .h { font-weight: 400; font-size: clamp(26px, 2.5vw, 48px); letter-spacing: -0.01em; line-height: 1.1; padding-left: 4%; }
+
+  .mb .m { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+  .mb .mi { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
+  .mb .in .mi { transform: none; }
+  .mb .up { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform 1.2s var(--ease); }
+  .mb .in .up, .mb .in.up { opacity: 1; transform: none; }
+  .mb .ph { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease); }
+  .mb .in .ph, .mb .in.ph { clip-path: inset(0 0 0 0); }
+  .mb .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.9s var(--ease); }
+  .mb .in .ph img, .mb .in.ph img { transform: none; }
+  /* illustration frames open like a curtain, top to bottom */
+  .mb .fr { overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.5s var(--ease); }
+  .mb .fr.in { clip-path: inset(0 0 0 0); }
+  .mb .fr img { display: block; width: 100%; height: auto; transform: translateY(-4%) scale(1.06); transition: transform 2s var(--ease); }
+  .mb .fr.in img { transform: none; }
+
+  .mb .syn { display: flex; align-items: flex-start; gap: clamp(16px, 4vw, 80px); padding: 0 4%; direction: ltr; }
+  .mb .syn > div { flex: 1 1 auto; min-width: 0; }
+  .mb .syn p { font-size: clamp(16px, 1.45vw, 28px); line-height: 1.45; max-width: 30em; margin-top: clamp(24px, 3vw, 56px); }
+  .mb .mbf-book { flex: 0 0 auto; order: 2; width: clamp(84px, 13vw, 250px); }
+  @media (max-width: 760px) { .mb .mbf-book { width: 26%; } .mb .syn { gap: 16px; } }
+  .mb .mood { position: relative; width: 100%; aspect-ratio: 1920 / 676; margin-top: clamp(32px, 3.4vw, 64px); }
+  .mb .mood figure { position: absolute; }
+  .mb .frames { width: 65.7%; margin: clamp(32px, 3.4vw, 64px) auto 0; display: flex; flex-direction: column; gap: clamp(10px, 2.2vw, 42px); }
+  .mb .tools { display: flex; justify-content: space-between; align-items: center; width: 68%; margin: clamp(32px, 3.4vw, 64px) auto 0; }
+  .mb .tools img { height: clamp(36px, 4.2vw, 80px); width: auto; }
+  @media (max-width: 760px) { .mb .frames { width: calc(100% - 32px); } .mb .tools { width: calc(100% - 64px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mb .mi, .mb .up, .mb .ph, .mb .ph img, .mb .fr, .mb .fr img { transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
+</helmet>
+
+<div class="mb" ref="{{ rootRef }}">
+
+  <!-- SYNOPSIS -->
+  <section class="sec" style="margin-top: clamp(96px, 10vw, 180px);">
+    <div data-r="" class="syn">
+      <figure class="ph mbf-book" style="transition-delay: .3s;"><img src="./assets/mbf/cover.webp" alt="Hebrew edition cover of My Brilliant Friend" style="aspect-ratio: 303 / 480;"></figure>
+      <div>
+        <h3 class="h" style="padding-left: 0;"><span class="m"><span class="mi">Synopsis</span></span></h3>
+        <p class="up" style="transition-delay: .2s;">Set in a rough neighborhood of Naples in the 1950s, the story follows Elena (Lenu) and Lila, from their first meetings in primary school through their complex adolescence. It is a powerful, candid look at their intense and often treacherous friendship, as their lives intertwine and diverge against the backdrop of a changing Italy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOODBOARD -->
+  <section class="sec">
+    <h3 data-r="" class="h"><span class="m"><span class="mi">Moodboard</span></span></h3>
+    <div data-r="" class="mood">
+      <sc-for list="{{ mood }}" as="mo" hint-placeholder-count="5">
+        <figure class="ph" style="left: {{ mo.l }}; top: {{ mo.t }}; width: {{ mo.w }}; height: {{ mo.h }}; transition-delay: {{ mo.d }};"><img src="{{ mo.src }}" alt="{{ mo.alt }}" style="transition-delay: {{ mo.d }};"></figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ILLUSTRATION FRAMES -->
+  <section class="sec">
+    <h3 data-r="" class="h"><span class="m"><span class="mi">Illustration frames</span></span></h3>
+    <div class="frames">
+      <sc-for list="{{ frames }}" as="f" hint-placeholder-count="4">
+        <figure data-r="" class="fr"><img src="{{ f.src }}" alt="{{ f.alt }}"></figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- MOTION & AI TOOLS -->
+  <section class="sec" style="padding-bottom: clamp(60px, 6vw, 120px);">
+    <h3 data-r="" class="h"><span class="m"><span class="mi">Motion &amp; AI tools</span></span></h3>
+    <div data-r="" class="tools">
+      <sc-for list="{{ tools }}" as="t" hint-placeholder-count="4">
+        <img class="up" src="{{ t.src }}" alt="{{ t.alt }}" style="transition-delay: {{ t.d }};">
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // a re-render rewrites class attributes: put back the reveals that already happened
+  componentDidUpdate() {
+    if (this._root) this._root.querySelectorAll('[data-r]:not(.in)').forEach((n) => { if (n._rvIn) n.classList.add('in'); });
+  }
+  componentDidMount() {
+    // opened on its own (outside the project page)? show the way in from the home page
+    let inCase = false; for (let n = this._root; n; n = n.parentNode || n.host) { if (n.classList && n.classList.contains('cs')) { inCase = true; break; } }
+    if (window.self !== window.top && document.querySelector('.cs')) inCase = true;
+    if (this._root && !inCase && !this._homeLink) {
+      const a = document.createElement('a'); a.href = './Portfolio v2.dc.html'; a.textContent = '← Open from the portfolio home';
+      a.setAttribute('style', 'position:fixed;top:16px;left:16px;z-index:999;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;');
+      document.body.appendChild(a); this._homeLink = a;
+    }
+    this._io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { (en.target._rvFor ? en.target._rvFor.concat(en.target._rvSelf ? [en.target] : []) : [en.target]).forEach((n) => { n._rvIn = true; n.classList.add('in'); }); this._io.unobserve(en.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    if (this._root) this._root.querySelectorAll('[data-r]').forEach((n) => { const cp = getComputedStyle(n).clipPath; const t = cp && cp !== 'none' && n.parentElement ? n.parentElement : n; if (t !== n) { const l = t._rvFor || (t._rvFor = []); if (!l.includes(n)) l.push(n); } else t._rvSelf = true; this._io.observe(t); });
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() {
+    // moodboard laid out exactly as on the board (1920 × 676)
+    const M = [[0, 0, 445, 666, 'Two girls in a Naples courtyard'], [462, 0, 456, 258, 'Two old dolls'], [462, 274, 456, 392, 'Illustrated bay of Naples'],
+               [935, 0, 426, 676, 'Laundry lines over a 1950s Naples street'], [1378, 0, 541, 676, 'Naples and Vesuvius']];
+    return {
+      rootRef: (el) => { if (el) this._root = el; },
+      mood: M.map((m, i) => ({ src: './assets/mbf/mood-' + (i + 1) + '.webp', alt: m[4], l: (m[0] / 19.2) + '%', t: (m[1] / 6.76) + '%', w: (m[2] / 19.2) + '%', h: (m[3] / 6.76) + '%', d: (i * 0.1).toFixed(2) + 's' })),
+      frames: ['The bay of Naples under Vesuvius', 'Laundry between two houses, with the author’s name', 'Two facades and the publisher’s window', 'The street door where the two girls stand']
+        .map((a, i) => ({ src: './assets/mbf/frame-' + (i + 1) + '.webp', alt: 'Illustration frame — ' + a })),
+      tools: ['Weavy', 'Adobe After Effects', 'Adobe Firefly', 'Gemini'].map((a, i) => ({ src: './assets/mbf/tool-' + (i + 1) + '.png', alt: a, d: (i * 0.1).toFixed(2) + 's' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

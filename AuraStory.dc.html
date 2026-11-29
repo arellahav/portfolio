@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura — flows and design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-variable.ttf') format('truetype-variations'), url('./fonts/inter-variable.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap');
+  /* Aura's own language: soft peach / lavender auras, airy wide-tracked type, calm motion */
+  .au { --peach: #EDCBC1; --lav: #B9B9EC; --ink: #111; --ease: cubic-bezier(.46,0,.09,.99);
+        color: var(--ink); font-family: 'Almoni', 'Inter', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
+  .au, .au * { box-sizing: border-box; }
+  .au p, .au h3, .au figure { margin: 0; }
+  .au .sec { position: relative; margin-top: clamp(110px, 12vw, 220px); }
+  .au .ttl { font-weight: 500; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: .02em; text-transform: uppercase; }
+  .au .sub { font-weight: 300; font-size: clamp(15px, 1.3vw, 24px); letter-spacing: .01em; margin-top: .5em; opacity: .75; }
+
+  .au .m { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .au .mi { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
+  .au .in .mi { transform: none; }
+  .au .up { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1.2s var(--ease); }
+  .au .in .up, .au .in.up { opacity: 1; transform: none; }
+  .au .ph { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease); }
+  .au .in .ph, .au .in.ph { clip-path: inset(0 0 0 0); }
+  .au .ph img { display: block; width: 100%; height: auto; transform: scale(1.08); transition: transform 1.8s var(--ease); }
+  .au .in .ph img, .au .in.ph img { transform: none; }
+
+  /* user flow — the original chart, drawn cleanly: one root, three paths, thin lines drawing in, boxes landing in order */
+  .au .uf-intro { padding: 0 16px 0 7%; }
+  .au .uf { position: relative; width: min(100% - 32px, 1000px); margin: 0 auto; aspect-ratio: 1000 / 920; }
+  .au .uf svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .au .uf .ln2 { fill: none; stroke: #111; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s var(--ease); }
+  .au .uf.in .ln2 { stroke-dashoffset: 0; }
+  .au .uf .note { font-size: 13px; letter-spacing: .02em; fill: #111; opacity: 0; transition: opacity .6s ease; }
+  .au .uf.in .note { opacity: .55; }
+  .au .box { position: absolute; width: 16.8%; height: 12.8%; transform: translate(-50%, -50%) translateY(14px); opacity: 0;
+             display: grid; place-items: center; padding: 0 1%; border: 1.2px solid #111; border-radius: clamp(8px, 1.4vw, 16px); background: #fff;
+             font-size: clamp(9px, 1.35vw, 15px); line-height: 1.3; text-align: center; letter-spacing: .01em;
+             transition: opacity .7s ease, transform 1s var(--ease); }
+  .au .uf.in .box { opacity: 1; transform: translate(-50%, -50%); }
+  .au .box.calm { background: radial-gradient(130% 130% at 50% 40%, rgba(185,185,236,.45), rgba(237,203,193,.3) 70%, #fff); }
+  /* the two flows, side by side, each framed tight on its phone */
+  .au .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 16px; box-sizing: content-box; max-width: min(820px, calc((100vh - 160px) * 0.635 * 2 + 16px)); margin: 0 auto; } /* both phones fit on the screen at once */
+  .au .phone { position: relative; width: 100%; aspect-ratio: 0.635; overflow: hidden; background: #FBF9F4; }
+  .au .phone iframe { position: absolute; border: 0; width: 250%; left: -75%; height: 119%; top: -9.5%; pointer-events: none; }
+  .au .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: clamp(13px, 1vw, 16px); }
+  .au .cap span:last-child { opacity: .55; text-align: right; }
+
+  /* design system: the two auras breathe */
+  .au .orbs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 16px; }
+  .au .orb { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .au .orb::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: var(--c);
+                      filter: blur(clamp(18px, 3vw, 56px)); transform: scale(.6); opacity: 0; transition: transform 1.6s var(--ease), opacity 1.2s ease; }
+  .au .in .orb::before { transform: scale(1); opacity: 1; animation: breathe 7s ease-in-out 1.6s infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .au .orb-in { position: relative; width: 52%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; }
+  .au .spec { font-size: clamp(18px, 2.2vw, 42px); line-height: 1.15; text-transform: uppercase; letter-spacing: .01em; }
+  .au .aa { font-size: clamp(18px, 2.2vw, 42px); line-height: 1.15; }
+  .au .hex { grid-column: 2; grid-row: 3; font-size: clamp(12px, 1.2vw, 22px); letter-spacing: .04em; }
+
+  @media (max-width: 640px) {
+    .au .uf { aspect-ratio: auto; width: calc(100% - 32px); display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+    .au .uf svg { display: none; }
+    .au .box { position: static; width: auto; height: auto; min-height: 52px; padding: 14px 18px; font-size: 14px; transform: translateY(14px); }
+    .au .uf.in .box { transform: none; }
+    .au .box.first { margin-top: 28px; }
+    .au .box.first::before { content: attr(data-k); position: absolute; left: 4px; top: -24px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .55; }
+    .au .box { position: relative; left: auto !important; top: auto !important; }
+    .au .orbs { grid-template-columns: 1fr; }
+    .au .spec, .au .aa { font-size: 22px; }
+  }
+  @media (max-width: 760px) { .au .uf-sec { display: none; } .au .flows { gap: 8px; max-width: none; } .au .cap { flex-direction: column; gap: 2px; } .au .cap span:last-child { text-align: left; } }
+  @media (prefers-reduced-motion: reduce) {
+    .au .mi, .au .up, .au .ph, .au .ph img, .au .orb::before { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; }
+  }
+</style>
+</helmet>
+
+<div class="au" ref="{{ rootRef }}">
+
+  <!-- USER FLOW, rebuilt live -->
+  <section class="sec uf-sec" style="margin-top: clamp(96px, 10vw, 180px);">
+    <div data-r="" style="padding: 0 16px 0 calc(7% - 0px); margin-bottom: clamp(32px, 3.6vw, 64px);">
+      <h3 class="ttl"><span class="m"><span class="mi">The user flow</span></span></h3>
+    </div>
+    <div data-r="" class="uf" role="img" aria-label="User flow. Initial data sensing splits into three paths. Balanced range detection leads to the standard app experience. High stress detection leads, through status reflection, to an assistance request, a guided waiting loop with relaxation media, and a clinical support call. Skip to tasks leads to my appointments, session details and rescheduling a session.">
+      <svg viewBox="0 0 1000 920" aria-hidden="true">
+        <sc-for list="{{ ufLines }}" as="l" hint-placeholder-count="9">
+          <path class="ln2" pathLength="1" d="{{ l.d }}" style="transition-delay: {{ l.dl }};"></path>
+        </sc-for>
+        <text class="note" x="752" y="150" style="transition-delay: .9s;">Skip to tasks</text>
+        <text class="note" x="512" y="368" style="transition-delay: 1.5s;">Status reflection</text>
+      </svg>
+      <sc-for list="{{ ufBoxes }}" as="b" hint-placeholder-count="11">
+        <div class="box {{ b.cls }}" data-k="{{ b.k }}" style="left: {{ b.x }}; top: {{ b.y }}; transition-delay: {{ b.dl }};">{{ b.t }}</div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- THE TWO FLOWS, LIVE -->
+  <section class="sec">
+    <div data-r="" style="padding: 0 16px 0 calc(7% - 0px); margin-bottom: clamp(32px, 3.6vw, 64px);">
+      <h3 class="ttl"><span class="m"><span class="mi">The prototype</span></span></h3>
+    </div>
+    <div data-r="" class="flows">
+      <sc-for list="{{ flows }}" as="f" hint-placeholder-count="2">
+        <figure class="up" style="transition-delay: {{ f.d }};">
+          <div class="phone">
+            <iframe ref="{{ vRef }}" src="{{ f.src }}" title="{{ f.title }}" allow="autoplay; fullscreen"></iframe>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM, BREATHING -->
+  <section class="sec" style="padding-bottom: clamp(40px, 4vw, 80px);">
+    <h3 data-r="" class="ttl" style="padding-left: 7%;"><span class="m"><span class="mi">Design system</span></span></h3>
+    <div data-r="" class="orbs">
+      <div class="orb" style="--c: var(--peach);">
+        <div class="orb-in">
+          <p class="spec up" style="font-weight: 300; transition-delay: .5s;">Almoni<br>Light</p>
+          <p class="aa up" style="font-weight: 300; transition-delay: .6s;">Aa</p>
+          <p class="hex up" style="transition-delay: .8s;">EDCBC1</p>
+        </div>
+      </div>
+      <div class="orb" style="--c: var(--lav);">
+        <div class="orb-in">
+          <p class="spec up" style="font-weight: 500; transition-delay: .65s;">Almoni<br>Medium</p>
+          <p class="aa up" style="font-weight: 500; transition-delay: .75s;">Aa</p>
+          <p class="hex up" style="transition-delay: .95s;">3D4BE0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // a re-render rewrites class attributes: put back the reveals that already happened
+  componentDidUpdate() {
+    if (this._root) this._root.querySelectorAll('[data-r]:not(.in)').forEach((n) => { if (n._rvIn) n.classList.add('in'); });
+  }
+  componentDidMount() {
+    // opened on its own (outside the project page)? show the way in from the home page
+    let inCase = false; for (let n = this._root; n; n = n.parentNode || n.host) { if (n.classList && n.classList.contains('cs')) { inCase = true; break; } }
+    if (window.self !== window.top && document.querySelector('.cs')) inCase = true;
+    if (this._root && !inCase && !this._homeLink) {
+      const a = document.createElement('a'); a.href = './Portfolio v2.dc.html'; a.textContent = '← Open from the portfolio home';
+      a.setAttribute('style', 'position:fixed;top:16px;left:16px;z-index:999;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font:500 12px/1 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;');
+      document.body.appendChild(a); this._homeLink = a;
+    }
+    this._io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { (en.target._rvFor ? en.target._rvFor.concat(en.target._rvSelf ? [en.target] : []) : [en.target]).forEach((n) => { n._rvIn = true; n.classList.add('in'); }); this._io.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    if (this._root) this._root.querySelectorAll('[data-r]').forEach((n) => { const cp = getComputedStyle(n).clipPath; const t = cp && cp !== 'none' && n.parentElement ? n.parentElement : n; if (t !== n) { const l = t._rvFor || (t._rvFor = []); if (!l.includes(n)) l.push(n); } else t._rvSelf = true; this._io.observe(t); });
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._vio) this._vio.disconnect(); if (this._msg) window.removeEventListener('message', this._msg); }
+  // the flows play only while they are on screen
+  _vimeo(el) {
+    if (!el || el._v) return; el._v = true; el._want = false; el._ready = false;
+    const send = (f, m) => { try { f.contentWindow.postMessage(JSON.stringify({ method: m }), '*'); } catch (err) {} };
+    if (!this._msg) {
+      this._msg = (e) => {
+        let d = e.data; try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (err) { return; }
+        if (!d || d.event !== 'ready') return;
+        (this._frames || []).forEach((f) => { if (f.contentWindow === e.source) { f._ready = true; if (f._want) send(f, 'play'); } });
+      };
+      window.addEventListener('message', this._msg);
+    }
+    (this._frames = this._frames || []).push(el);
+    // the player may miss a single message while it is still booting, so say it a few times
+    const nudge = (f) => [0, 500, 1200, 2500].forEach((t) => setTimeout(() => { if (f._want) send(f, 'play'); }, t));
+    el._nudge = nudge;
+    el.addEventListener('load', () => nudge(el));
+    if (!this._vio) {
+      this._vio = new IntersectionObserver((es) => es.forEach((en) => {
+        const f = en.target; f._want = en.isIntersecting;
+        if (en.isIntersecting) f._nudge(f); else send(f, 'pause');
+      }), { threshold: 0.12 }); // the frame crops the iframe to about a third of its own box
+    }
+    this._vio.observe(el);
+  }
+  renderVals() {
+    const v = (id) => 'https://player.vimeo.com/video/' + id + '?autoplay=0&loop=1&muted=1&title=0&byline=0&portrait=0&controls=0&dnt=1&autopause=0&api=1&playsinline=1';
+    // layout in a 1000 × 920 box: columns at x 260 / 500 / 740, rows every 190
+    const X = [260, 500, 740], Y = [75, 265, 455, 645, 835], hw = 84, hh = 59;
+    const box = (t, c, r, dl, calm, k) => ({ t, k: k || '', x: (X[c] / 10) + '%', y: (Y[r] / 9.2) + '%', dl: dl.toFixed(2) + 's', cls: (calm ? 'calm' : '') + (k ? ' first' : '') });
+    const ah = (x, y) => ' M' + (x - 7) + ' ' + (y - 9) + ' L' + x + ' ' + y + ' L' + (x + 7) + ' ' + (y - 9);
+    const down = (c, r) => 'M' + X[c] + ' ' + (Y[r] + hh + 8) + ' V' + (Y[r + 1] - hh - 8) + ah(X[c], Y[r + 1] - hh - 8);
+    return {
+      rootRef: (el) => { if (el) this._root = el; },
+      vRef: (el) => this._vimeo(el),
+      ufBoxes: [
+        box('Initial data sensing', 1, 0, .1),
+        box('Balanced range detection', 0, 1, .75, false, 'Balanced'), box('Standard app experience', 0, 2, 1.25),
+        box('High stress detection', 1, 1, .75, true, 'High stress · status reflection'), box('Assistance request', 1, 2, 1.25, true), box('Guided waiting loop · relaxation media', 1, 3, 1.7, true), box('Clinical support call', 1, 4, 2.15, true),
+        box('My appointments', 2, 1, .75, false, 'Skip to tasks'), box('Session details', 2, 2, 1.25), box('Reschedule session', 2, 3, 1.7),
+      ],
+      ufLines: [
+        { d: 'M' + (X[1] - hw - 8) + ' ' + Y[0] + ' H' + (X[0] + 24) + ' Q' + X[0] + ' ' + Y[0] + ' ' + X[0] + ' ' + (Y[0] + 24) + ' V' + (Y[1] - hh - 8) + ah(X[0], Y[1] - hh - 8), dl: '.4s' },
+        { d: down(1, 0), dl: '.4s' },
+        { d: 'M' + (X[1] + hw + 8) + ' ' + Y[0] + ' H' + (X[2] - 24) + ' Q' + X[2] + ' ' + Y[0] + ' ' + X[2] + ' ' + (Y[0] + 24) + ' V' + (Y[1] - hh - 8) + ah(X[2], Y[1] - hh - 8), dl: '.4s' },
+        { d: down(0, 1), dl: '.95s' }, { d: down(1, 1), dl: '.95s' }, { d: down(2, 1), dl: '.95s' },
+        { d: down(1, 2), dl: '1.45s' }, { d: down(2, 2), dl: '1.45s' },
+        { d: down(1, 3), dl: '1.9s' },
+      ],
+      flows: [
+        { src: v('1213511094'), title: 'Moment of distress', note: 'Rest your finger, wait inside a guided relaxation loop', d: '0s' },
+        { src: v('1213512947'), title: 'Care in between sessions', note: 'Upcoming sessions, calendar and rescheduling', d: '.15s' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

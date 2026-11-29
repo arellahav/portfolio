@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arel Lahav - Portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-variable.ttf') format('truetype-variations'), url('./fonts/inter-variable.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Konstant Grotesk'; src: url('./fonts/KonstantGrotesk.otf') format('opentype'); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: 'Space Grotesk'; src: url('./fonts/SpaceGrotesk-latin.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { background: #1C1A16; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+  .v2 ::selection { background: var(--sel); color: var(--fg); }
+  .v2 { --ease: cubic-bezier(.46,0,.09,.99); }
+  .v2, .v2 * { box-sizing: border-box; }
+  .lbl { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; line-height: 1; font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+  .mut { opacity: 0.75; }
+  .big { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+  .body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em; }
+  .hdr-link { position: relative; display: inline-block; }
+  .hdr-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  .hdr-link:hover::after, .hdr-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  /* the name is two lines in one button: hovering either line underlines both */
+  button:hover > .hdr-link::after, button:focus-visible > .hdr-link::after { transform: scaleX(1); transform-origin: left; }
+  .panel { position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; background: var(--bg); transition: transform 1.3s var(--ease), clip-path 1.3s var(--ease), background-color .25s linear; will-change: transform, clip-path; }
+  .cover { position: absolute; inset: 0; background: var(--bg); transition: opacity .25s ease, background-color .25s linear; pointer-events: none; }
+  .cover.on { transition: opacity .5s ease .45s, background-color .25s linear; }
+  .panel-hit { position: absolute; inset: 0; z-index: 30; display: none; }
+  .menu-on .panel-hit { display: block; }
+  .menu-on .panel { cursor: pointer; }
+  /* menu: the three pages sit on the pale pink of the hair in the portrait */
+  .v2.menu-on { background: var(--stage) !important; }
+  .menu-on .panel { transition: transform 1.3s var(--ease), clip-path 1.3s var(--ease), background-color .25s linear, box-shadow .4s ease; }
+  .menu-on .panel:hover { box-shadow: 0 18px 40px -18px rgba(120, 60, 60, .35); }
+  .card { display: block; flex: none; }
+  .card-in { transition: transform .7s var(--ease); }
+  .card:hover .card-in, .card:focus-visible .card-in { transform: translateY(-8px); }
+  .card .media { position: relative; overflow: hidden; }
+  .card .zoom { position: absolute; inset: 0; transition: transform .9s var(--ease); }
+  .card .par { position: absolute; inset: 0; }
+  .card .par img, .card .par video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: filter .25s linear; }
+  .intro-card { transition: transform 1.4s var(--ease), clip-path 1.4s var(--ease); will-change: transform, clip-path; }
+  .intro-card.drop { transition: transform 1.15s cubic-bezier(.55,0,.6,.2), clip-path 1.15s cubic-bezier(.55,0,.6,.2); }
+  .intro-card.rise { transition: transform 1.15s cubic-bezier(.4,.8,.45,1), clip-path 1.15s cubic-bezier(.4,.8,.45,1); }
+  .card .lbl > span { transition: opacity .35s ease, transform .6s var(--ease); }
+  .returning .card .lbl > span { transition: opacity .6s ease 1s, transform .8s var(--ease) 1s; }
+  .leaving .card .lbl > span { opacity: 0; transform: translateY(-6px); }
+  .fly { position: fixed; z-index: 90; overflow: hidden; pointer-events: none; transition: left 1.15s var(--ease), top 1.15s var(--ease), width 1.15s var(--ease), height 1.15s var(--ease); will-change: left, top, width, height; }
+  .fly > img, .fly > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .intro-lbl { display: inline-block; transition: transform 1s var(--ease), opacity .6s ease; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .wi { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); }
+  .rv.in .wi { transform: translateY(0); }
+  .fade { opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform 1.1s var(--ease); }
+  .rv.in.fade, .rv.in .fade { opacity: 1; transform: none; }
+  .ul { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .5s var(--ease); }
+  .ul:hover, .ul:focus-visible { background-size: 100% 1px; }
+  .clock { position: relative; width: 44px; height: 44px; min-width: 44px; flex: none; aspect-ratio: 1; border-radius: 50%; touch-action: none; transition: transform .5s var(--ease); }
+  .clock:hover { transform: scale(1.12); }
+  .scroller { scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .wi, .fade, .intro-card, .card-in, .zoom, .cover, .cover.on { transition-duration: .01s !important; transition-delay: 0s !important; }
+  }
+</style>
+</helmet>
+
+<div class="v2 {{ menuClass }} {{ leavingClass }} {{ returningClass }}" style="position: fixed; inset: 0; overflow: hidden; touch-action: {{ rootTouch }}; color: var(--fg); --bg: {{ bg }}; --fg: {{ fg }}; --tile: {{ tile }}; --stage: {{ stage }}; --sel: {{ sel }}; background: var(--bg); transition: background-color .25s linear, color .7s cubic-bezier(.45,0,.55,1); font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+
+  <!-- ============ PANEL 1 · WORK (home) ============ -->
+  <section aria-label="Work" aria-hidden="{{ hide0 }}" class="panel" style="width: {{ w }}px; height: {{ h }}px; z-index: {{ z0 }}; {{ p0 }}">
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 16px 16px;">
+      <div style="height: 64px; flex: none;"></div>
+      <div style="flex: 1 1 0; min-height: 16px;"></div>
+      <!-- meta row -->
+      <div class="lbl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; margin-bottom: 28px; opacity: {{ metaOp }}; transform: translateY({{ uiY2 }}px); transition: opacity {{ metaFade }}, transform 1.2s var(--ease) .65s;">
+        <span>Selected work <span class="mut">({{ workCount }})</span></span>
+        <span></span>
+        <span></span>
+        <span style="display: flex; flex-direction: column; gap: 9px;">
+          <span><span ref="{{ counterRef }}">01</span> <span class="mut">/ {{ workCount }}</span></span>
+          <span style="position: relative; display: block; height: 1px; background: color-mix(in oklab, var(--fg) 18%, transparent);"><span ref="{{ progressRef }}" style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--fg); transform-origin: left; transform: scaleX(0.14); transition: transform .7s var(--ease);"></span></span>
+        </span>
+      </div>
+      <!-- carousel -->
+      <div ref="{{ viewportRef }}" role="region" aria-label="Projects carousel. Scroll, drag or use the arrow keys." tabindex="0" style="position: relative; margin: 0 -16px; padding: 0 16px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;">
+        <div ref="{{ trackRef }}" style="display: flex; gap: 16px; width: max-content; will-change: transform;">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+            <div class="intro-card {{ c.dropClass }}" style="transform: {{ c.introTf }}; clip-path: {{ c.introClip }}; transition-delay: {{ c.delay }};">
+              <a class="card" href="{{ c.href }}" onClick="{{ c.open }}" draggable="false" aria-label="{{ c.aria }}" tabindex="{{ c.tab }}" style="width: {{ c.cw }}px; ">
+                <div class="card-in">
+                  <div class="lbl" style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; white-space: nowrap;">
+                    <span style="flex: none;">{{ c.name }}</span>
+                    <span class="mut" style="min-width: 0; overflow: hidden; text-overflow: ellipsis;">{{ c.category }}</span>
+                  </div>
+                  <div class="media" style="height: {{ cardH }}px; background: var(--tile); visibility: {{ c.mediaVis }};">
+                    <div class="zoom">
+                      <div class="par" ref="{{ c.parRef }}">
+                        <sc-if value="{{ c.hasVideo }}" hint-placeholder-val="{{ false }}">
+                          <video ref="{{ c.videoRef }}" src="{{ c.videoSrc }}" muted="" loop="" playsinline="" autoplay="" preload="metadata" draggable="false" style="object-fit: cover; filter: brightness({{ mediaB }});"></video>
+                        </sc-if>
+                        <sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ true }}">
+                          <img ref="{{ c.imgRef }}" src="{{ c.imgSrc }}" alt="{{ c.name }}" draggable="false" onLoad="{{ c.imgLoad }}" style="object-fit: cover; filter: brightness({{ mediaB }});">
+                        </sc-if>
+                      </div>
+                    </div>
+                    <span aria-hidden="true" style="position: absolute; inset: 0; background: #000; opacity: {{ imgOv }}; pointer-events: none; transition: opacity .25s linear;"></span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <!-- cover shown in menu -->
+    <div class="cover {{ coverOn }}" style="opacity: {{ coverOp }}; bottom: auto; height: {{ coverH0 }}px;">
+      <div class="lbl" style="position: absolute; left: 16px; top: 17px; line-height: 14px;">Arel<br>Lahav</div>
+      <div class="big" style="position: absolute; left: 16px; top: 96px; font-size: 96px;">work</div>
+    </div>
+    <button class="panel-hit" onClick="{{ goHome }}" aria-label="Open work" tabindex="{{ hitTab }}"></button>
+  </section>
+
+  <!-- ============ PANEL 2 · ABOUT ============ -->
+  <section aria-label="About" aria-hidden="{{ hide1 }}" class="panel" style="width: {{ w }}px; height: {{ h }}px; z-index: {{ z1 }}; {{ p1 }}">
+    <div ref="{{ aboutRef }}" class="scroller" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 0 16px;">
+      <div style="height: 120px;"></div>
+      <h1 class="big rv" style="font-size: {{ headSize }}px; margin: 0; max-width: 15.5em; font-weight: 400;">
+        <sc-for list="{{ aboutWords }}" as="wd" hint-placeholder-count="12"><span class="w"><span class="wi" style="transition-delay: {{ wd.d }};">{{ wd.t }}</span></span> </sc-for>
+      </h1>
+
+      <div style="display: grid; grid-template-columns: repeat({{ aboutCols }}, minmax(0, 1fr)); column-gap: 8px; margin-top: 140px;">
+        <div style="grid-column: span 1;">
+          <div style="position: sticky; top: 96px;">
+            <div class="rv fade" style="aspect-ratio: 4 / 5; overflow: hidden; background: var(--tile);">
+              <img src="./assets/about-photo.png" alt="Portrait of Arel Lahav" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness({{ mediaB }});">
+            </div>
+          </div>
+        </div>
+        <div style="grid-column: {{ aboutTextCol }}; padding-bottom: 40px;">
+          <div class="rv fade" style="margin-bottom: 96px;">
+            <h2 class="body" style="margin: 0 0 28px; text-transform: uppercase; font-weight: 400;">About me</h2>
+            <p class="body" style="margin: 0 0 22px; max-width: 34em;">Visual Communication student at HIT, focusing on bridging strategic thinking with minimalist design to tell visual stories that inspire.</p>
+            <p class="body" style="margin: 0 0 22px; max-width: 34em;">Dedicated to creating purposeful digital experiences. Drawn to motion, precise typography, and ideas translated into simple, clear experiences.</p>
+            <p class="body" style="margin: 0; max-width: 34em;">I work with AI as part of my everyday process, from thinking through to making, and every design decision stays mine.</p>
+          </div>
+          <div class="rv fade" style="margin-bottom: 96px;">
+            <h2 class="body" style="margin: 0 0 28px; text-transform: uppercase; font-weight: 400;">What I do</h2>
+            <ol class="body" style="list-style: none; margin: 0; padding: 0;">
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">01.</span>UX/UI design</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">02.</span>Branding</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">03.</span>Motion design</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">04.</span>Print &amp; editorial design</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">05.</span>Typography</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">06.</span>Illustration</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">07.</span>Packaging design</li>
+            </ol>
+          </div>
+          <div class="rv fade">
+            <h2 class="body" style="margin: 0 0 28px; text-transform: uppercase; font-weight: 400;">A few things</h2>
+            <ol class="body" style="list-style: none; margin: 0; padding: 0;">
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">01.</span>I play tennis.</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">02.</span>I prefer poppy seed cake over chocolate cake.</li>
+              <li style="display: flex; gap: 20px;"><span style="width: 2em;">03.</span>I propagate plants.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="big rv" style="font-size: {{ headSize }}px; margin: 220px 0 0; padding-left: {{ indent }}; max-width: 14em; font-weight: 400;">
+        <sc-for list="{{ openWords }}" as="wd" hint-placeholder-count="8"><span class="w"><span class="wi" style="transition-delay: {{ wd.d }};">{{ wd.t }}</span></span> </sc-for>
+      </h2>
+      <div class="rv fade" style="padding-left: {{ indent }}; margin: 48px 0 0;">
+        <button class="body ul" onClick="{{ goContact }}" style="font-size: 18px;">Get in touch →</button>
+      </div>
+      <div style="height: 200px;"></div>
+    </div>
+    <div class="cover {{ coverOn }}" style="opacity: {{ coverOp }};">
+      <div class="lbl" style="position: absolute; left: 16px; top: 17px; line-height: 14px;">Arel<br>Lahav</div>
+      <div class="big" style="position: absolute; left: 16px; top: 96px; font-size: 96px;">about</div>
+      <img src="./assets/about-photo.png" alt="" style="position: absolute; left: 16px; bottom: 16px; height: {{ cardH }}px; width: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: brightness({{ mediaB }});">
+    </div>
+    <button class="panel-hit" onClick="{{ goAbout }}" aria-label="Open about" tabindex="{{ hitTab }}"></button>
+  </section>
+
+  <!-- ============ PANEL 3 · CONTACT ============ -->
+  <section aria-label="Contact" aria-hidden="{{ hide2 }}" class="panel" style="width: {{ w }}px; height: {{ h }}px; z-index: {{ z2 }}; {{ p2 }}">
+    <div ref="{{ contactRef }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 16px 16px;">
+      <h2 class="big rv {{ contactIn }}" style="font-size: {{ talkSize }}px; margin: 0 0 40px; font-weight: 400;" aria-label="let's talk">
+        <sc-for list="{{ talkLetters }}" as="lt" hint-placeholder-count="10"><span class="w" aria-hidden="true"><span class="wi" style="transition-delay: {{ lt.d }}; white-space: pre;">{{ lt.t }}</span></span></sc-for>
+      </h2>
+      <div class="rv fade {{ contactIn }}" style="display: grid; grid-template-columns: repeat({{ contactCols }}, minmax(0, 1fr)); column-gap: 8px; row-gap: 28px; padding-top: 20px; border-top: 1px solid color-mix(in oklab, var(--fg) 20%, transparent);">
+        <div><div class="lbl mut" style="margin-bottom: 10px;">Email</div><a class="body ul" href="mailto:arellahav@gmail.com">arellahav@gmail.com</a></div>
+        <div><div class="lbl mut" style="margin-bottom: 10px;">Phone</div><a class="body ul" href="tel:+972528059596">052-8059596</a></div>
+        <div><div class="lbl mut" style="margin-bottom: 10px;">Based in</div><span class="body">Giv'atayim, Israel</span></div>
+        <div><div class="lbl mut" style="margin-bottom: 10px;">Elsewhere</div><a class="body ul" href="https://www.linkedin.com/in/arel-lahav-8ab116326" target="_blank" rel="noopener">LinkedIn</a><span class="body">, </span><a class="body ul" href="https://www.instagram.com/wheeluo.design?igsh=MWg3azJhNmt0a2QzdA%3D%3D" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+    <div class="cover {{ coverOn }}" style="opacity: {{ coverOp }};">
+      <div class="lbl" style="position: absolute; left: 16px; top: 17px; line-height: 14px;">Arel<br>Lahav</div>
+      <div class="big" style="position: absolute; left: 16px; top: 96px; font-size: 96px;">contact</div>
+      <div class="body" style="position: absolute; left: 16px; bottom: 24px; font-size: 28px;">arellahav@gmail.com</div>
+    </div>
+    <button class="panel-hit" onClick="{{ goContact }}" aria-label="Open contact" tabindex="{{ hitTab }}"></button>
+  </section>
+
+  <!-- ============ HEADER (fixed) ============ -->
+  <header class="lbl" style="font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; text-transform: none; position: absolute; top: 0; left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; padding: 17px 16px 0; line-height: 14px; opacity: {{ uiOp }}; transform: translateY({{ uiY }}px); transition: opacity .9s ease .55s, transform 1.2s var(--ease) .5s; pointer-events: none;">
+    <button onClick="{{ goHome }}" style="pointer-events: auto; line-height: 14px; justify-self: start;" aria-label="Arel Lahav, home"><span class="hdr-link">Arel</span><br><span class="hdr-link">Lahav</span></button>
+    <span></span>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; pointer-events: auto;">
+      <button class="hdr-link" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="line-height: 14px;">{{ menuLabel }}</button>
+      <button class="hdr-link" onClick="{{ goContact }}" style="line-height: 14px;">Contact</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; pointer-events: auto;">
+      <div style="line-height: 14px;">
+        <sc-if value="{{ traveling }}" hint-placeholder-val="{{ false }}">
+          <button class="hdr-link" onClick="{{ resetTime }}" style="line-height: 14px;" aria-label="Back to local time">Time travel&nbsp;&nbsp;✕</button>
+        </sc-if>
+        <sc-if value="{{ notTraveling }}" hint-placeholder-val="{{ true }}">
+          <span>Local time</span>
+        </sc-if>
+        <br><span style="font-variant-numeric: tabular-nums;">{{ timeHH }}&nbsp;.&nbsp;{{ timeMM }}</span>
+      </div>
+      <div class="clock" role="slider" tabindex="0" aria-label="Time of day. Drag around the ring to change the light." aria-valuemin="0" aria-valuemax="24" aria-valuenow="{{ hourNow }}" aria-valuetext="{{ timeHH }}:{{ timeMM }}" onPointerDown="{{ ringDown }}" onPointerMove="{{ ringMove }}" onPointerUp="{{ ringUp }}" onKeyDown="{{ ringKey }}" style="margin-top: -6px; cursor: grab;">
+        <span style="position: absolute; inset: 0; border: 1px solid var(--fg); border-radius: 50%;"></span>
+        <span style="position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; border: 1px solid var(--fg); transform: rotate({{ dialDeg }}deg) translateY(-15px);"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PROJECT PAGE (opens in place, no page switch) ============ -->
+  <!-- solid page colour under the project while one project hands over to the next (so the home page never shows through) -->
+  <sc-if value="{{ switchCover }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 44; background: var(--bg);"></div>
+  </sc-if>
+  <sc-if value="{{ caseOn }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ caseLayerRef }}" class="scroller" style="position: absolute; inset: 0; z-index: 45; overflow-y: auto; overflow-x: hidden; background: var(--bg); opacity: {{ caseOp }}; transition: opacity .5s ease;">
+      <dc-import name="CaseV2" project="{{ caseSlug }}" embedded="{{ true }}" arrived-t="{{ caseT }}" hero-ar="{{ caseAr }}" bg="{{ bg }}" fg="{{ fg }}" on-next="{{ nextCase }}" hint-size="100%,100vh"></dc-import>
+    </div>
+  </sc-if>
+
+  <!-- ============ PROJECT OPEN TRANSITION ============ -->
+  <sc-if value="{{ expanding }}" hint-placeholder-val="{{ false }}">
+    <div class="fly" aria-hidden="true" style="left: {{ flyL }}px; top: {{ flyT }}px; width: {{ flyW }}px; height: {{ flyH }}px; background: transparent;">
+      <sc-if value="{{ flyVideo }}" hint-placeholder-val="{{ false }}"><video ref="{{ flyVideoRef }}" src="{{ flySrc }}" poster="{{ flyPoster }}" muted="" loop="" playsinline="" autoplay=""></video></sc-if>
+      <sc-if value="{{ flyImg }}" hint-placeholder-val="{{ false }}"><img src="{{ flySrc }}" alt=""></sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ INTRO CURTAIN ============ -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; visibility: {{ loaderVis }}; transition: visibility 0s linear 1.2s;">
+    <span class="lbl" style="display: block; overflow: hidden; padding-bottom: 2px;"><span class="intro-lbl" style="transform: translateY({{ loaderY }});">Arel Lahav - Portfolio</span></span>
+    <span style="display: block; width: 120px; height: 1px; background: color-mix(in oklab, var(--fg) 15%, transparent); transform: scaleX({{ loaderLineS }}); transition: transform .8s var(--ease);"><span style="display: block; height: 100%; background: var(--fg); transform-origin: left; transform: scaleX({{ loaderPct }}); transition: transform .5s var(--ease);"></span></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { w: 1440, h: 900, view: 'home', lastView: 'home', intro: 0, now: Date.now(), override: null, expand: null, aspects: {}, leaving: null, returning: null, caseSlug: null, caseT: null, caseOp: 1 };
+
+  // ---------- projects ----------
+  _projects() {
+    return [
+      { name: 'Locus', category: 'UI/UX & Complex Systems', slot: 'p-locus', href: './Project v2 - Locus.dc.html', ar: 4 / 3 },
+      { name: 'Rosh', category: 'Branding', slot: 'p-rosh', href: './Project v2 - Rosh.dc.html', img: './assets/rosh-cover.webp', ar: 1795 / 1275 },
+      { name: 'Wearher', category: 'UX/UI', slot: 'p-wearher', href: './Project v2 - Wearher.dc.html', img: './assets/wearher/cover.webp?v=2', ar: 2684 / 2166 },
+      { name: 'My Brilliant Friend', category: 'Motion · Book Opening', slot: 'p-mbf', href: './Project v2 - My Brilliant Friend.dc.html', ar: 16 / 9 },
+      { name: 'Aura', category: 'UX/UI · Coded prototype', slot: 'p-aura', href: './Project v2 - Aura.dc.html', ar: 4 / 3 },
+      { name: 'We Didn’t Know', category: 'Kinetic Typography', slot: 'p-wdk', href: './Project v2 - We Didnt Know.dc.html', ar: 16 / 9 },
+      { name: 'Choosing Angles', category: '2D Animation', slot: 'p-angles', href: './Project v2 - Choosing Angles.dc.html', ar: 16 / 9 },
+      { name: 'D&AD ’08', category: 'Motion · Animated poster', slot: 'p-dad', href: './Project v2 - DAD.dc.html', ar: 1060 / 1912 },
+    ];
+  }
+
+  // ---------- time-of-day theme ----------
+  _hour() {
+    if (this.state.override != null) return this.state.override;
+    const d = new Date(this.state.now);
+    return d.getHours() + d.getMinutes() / 60;
+  }
+  _hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+  _mix(a, b, t) {
+    const A = this._hex(a), B = this._hex(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  }
+  // Time-of-day palettes. Background blends by the minute; text steps (never blends) to whichever ink reads best.
+  _palettes() {
+    const mirror = (night, n1, n2, n3, n4, day) => [
+      [0, night, 0.1], [4, night, 0.1], [5, n1, 0.08], [6, n2, 0.06], [7, n3, 0.04], [8, n4, 0.02], [9, day, 0],
+      [16, day, 0], [17, n4, 0.02], [18, n3, 0.04], [19, n2, 0.06], [20, n1, 0.08], [21, night, 0.1], [24, night, 0.1],
+    ];
+    return {
+      // approved: white days, original cream at sunrise & sunset, dark brown nights.
+      // cream <-> brown switches in 20 minutes so no in-between tan lingers.
+      clay: { stops: [
+        [0, '#2A1D18', 0.1], [5, '#2A1D18', 0.1], [5 + 20 / 60, '#FFFBF2', 0.03], [8, '#FFFBF2', 0.02], [9, '#FFFFFF', 0],
+        [16, '#FFFFFF', 0], [17, '#FFFBF2', 0.02], [19 + 40 / 60, '#FFFBF2', 0.03], [20, '#2A1D18', 0.1], [24, '#2A1D18', 0.1],
+      ], day: '#111111', dusk: '#FFFBF2', night: '#FFFBF2' },
+    };
+  }
+  _lum(c) {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const [r, g, b] = this._hex(c);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  _contrast(a, b) { const A = this._lum(a), B = this._lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+  _bgAt(stops, hr) {
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [h0, c0, o0] = stops[i], [h1, c1, o1] = stops[i + 1];
+      if (hr >= h0 && hr <= h1) { const t = h1 === h0 ? 0 : (hr - h0) / (h1 - h0); return [this._mix(c0, c1, t), o0 + (o1 - o0) * t]; }
+    }
+    return [stops[0][1], stops[0][2]];
+  }
+  _theme(hr) {
+    // The page takes its light from the visitor's local time: white by day, cream at sunrise and sunset, dark brown at night.
+    // Project pages are always read on white (their boards are designed on white).
+    if (this.state.caseSlug) {
+      return { bg: '#FFFFFF', fg: '#111111', sel: 'rgba(68, 48, 0, 0.2)', tile: '#FFFFFF', stage: '#F5DDDA', imgOv: '0', mediaB: 1 };
+    }
+    const pal = this._palettes().clay;
+    const [bg, ov] = this._bgAt(pal.stops, hr);
+    // text never blends: it steps to whichever ink reads best on the current background
+    const inks = [pal.day, pal.dusk, pal.night];
+    let fg = pal.day, best = 0;
+    inks.forEach((ink) => { const c = this._contrast(ink, bg); if (c > best) { best = c; fg = ink; } });
+    const dark = this._lum(bg) < 0.2;
+    return {
+      bg, fg,
+      sel: dark ? 'rgba(255, 238, 194, 0.2)' : 'rgba(68, 48, 0, 0.2)',
+      tile: bg,
+      stage: '#F5DDDA',
+      imgOv: ov.toFixed(3),
+      mediaB: 1,
+    };
+  }
+
+  // ---------- lifecycle ----------
+  componentDidMount() {
+    this._reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._cur = 0; this._target = 0; this._vel = 0;
+    this._pars = this._pars || []; this._videos = this._videos || [];
+    this._onResize = () => this.setState({ w: window.innerWidth, h: window.innerHeight });
+    this._onResize();
+    window.addEventListener('resize', this._onResize);
+
+    this._onWheel = (e) => {
+      if (this.state.view !== 'home' || this.state.expand || this.state.caseSlug) return;
+      e.preventDefault();
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      this._target += d * (e.deltaMode === 1 ? 32 : 1);
+    };
+    window.addEventListener('wheel', this._onWheel, { passive: false });
+
+    this._onKey = (e) => {
+      if (e.key === 'Escape' && this.state.caseSlug) { this._closeCase(); return; }
+      if (e.key === 'Escape' && this.state.view === 'menu') { this._go(this.state.lastView); return; }
+      if (this.state.caseSlug) return;
+      if (this.state.view !== 'home') return;
+      const step = (this._geo ? this._geo.W / this._geo.n : 400);
+      if (e.key === 'ArrowRight') { this._target += step; }
+      if (e.key === 'ArrowLeft') { this._target -= step; }
+    };
+    window.addEventListener('keydown', this._onKey);
+
+    this._clock = setInterval(() => this.setState({ now: Date.now() }), 15000);
+
+    // intro: quiet loader until the works are measured (no layout jumps) → label exits → works rise in, staggered → UI settles
+    this._mountT = performance.now();
+    if (this._reduced) { this.setState({ intro: 3 }); }
+    else { this._t3 = setTimeout(() => this._startIntro(), 1800); }
+    this._loop = this._loop.bind(this);
+    this._raf = requestAnimationFrame(this._loop);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('wheel', this._onWheel);
+    window.removeEventListener('keydown', this._onKey);
+    clearInterval(this._clock);
+    [this._t1, this._t2, this._t3, this._t4, this._tween, this._tween2, this._closeT, this._growT].forEach((t) => clearTimeout(t));
+    cancelAnimationFrame(this._raf);
+    if (this._io) this._io.disconnect();
+    if (this._vio) this._vio.disconnect();
+  }
+
+  // ---------- carousel loop ----------
+  _loop() {
+    this._raf = requestAnimationFrame(this._loop);
+    const g = this._geo; if (!g || !this._track) return;
+    if (!this._dragging) {
+      this._target += this._vel; this._vel *= 0.92;
+      if (Math.abs(this._vel) < 0.05) this._vel = 0;
+    }
+    this._cur += (this._target - this._cur) * (this._reduced ? 1 : 0.085);
+    const W = g.W, m = ((this._cur % W) + W) % W;
+    const x = -(W + m);
+    this._track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    let idx = 0;
+    for (let i = 0; i < g.n; i++) { if (g.off[i] + g.ws[i] / 2 > m) { idx = i; break; } idx = 0; }
+    if (this._counter && idx !== this._lastIdx) { this._counter.textContent = String(idx + 1).padStart(2, '0'); this._lastIdx = idx; }
+    if (this._progress && idx !== this._lastProg) { this._progress.style.transform = 'scaleX(' + ((idx + 1) / g.n).toFixed(4) + ')'; this._lastProg = idx; }
+  }
+  _setViewport(el) {
+    if (!el || this._vp === el) return;
+    this._vp = el;
+    let sx = 0, sy = 0, lx = 0, ly = 0, lt = 0;
+    // on the home page a drag anywhere moves the works, not only on the cards themselves
+    window.addEventListener('pointerdown', (e) => {
+      if (this.state.view !== 'home' || this.state.caseSlug || this.state.expand) return;
+      if (!el.contains(e.target) && e.target.closest && e.target.closest('header, button, a, input, [role="slider"]')) return;
+      this._dragging = true; this._moved = false; sx = lx = e.clientX; sy = ly = e.clientY; lt = performance.now(); this._vel = 0;
+      el.style.cursor = 'grabbing';
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!this._dragging) return;
+      // a swipe up moves forward, like a swipe left — the same way the scroll wheel does
+      const mx = e.clientX - lx, my = e.clientY - ly; const dx = Math.abs(mx) >= Math.abs(my) ? mx : my; const now = performance.now();
+      if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) {
+        if (!this._moved) { this._moved = true; try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+      }
+      this._target -= dx * 1.15; this._vel = -dx * 1.15 * Math.min(1, 16 / Math.max(1, now - lt));
+      lx = e.clientX; ly = e.clientY; lt = now;
+    });
+    const end = () => { if (!this._dragging) return; this._dragging = false; el.style.cursor = 'grab'; setTimeout(() => { this._moved = false; }, 0); };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  }
+  _startIntro() {
+    if (this._introStarted || this._reduced) return;
+    this._introStarted = true;
+    const wait = Math.max(0, 700 - (performance.now() - this._mountT)); // never blink the loader
+    this._t1 = setTimeout(() => {
+      this.setState({ intro: 1 });
+      this._t2 = setTimeout(() => this.setState({ intro: 2 }), 380);
+      this._t4 = setTimeout(() => this.setState({ intro: 3 }), 2600);
+    }, wait);
+  }
+  _setAspect(slot, ar) {
+    if (!ar || !isFinite(ar)) return;
+    ar = Math.min(4, Math.max(0.25, ar));
+    const cur = this.state.aspects[slot];
+    if (cur && Math.abs(cur - ar) < 0.01) return;
+    this.setState((s) => ({ aspects: { ...s.aspects, [slot]: ar } }), () => {
+      if (Object.keys(this.state.aspects).length >= this._projects().length) this._startIntro();
+    });
+  }
+  _videoRef(el, slot) {
+    if (!el || el._v2) return;
+    el._v2 = true; el.muted = true; el.defaultMuted = true; el.loop = true;
+    const read = () => this._setAspect(slot, el.videoWidth / el.videoHeight);
+    if (el.readyState >= 1) read(); else el.addEventListener('loadedmetadata', read);
+    if (!this._vio) {
+      this._vio = new IntersectionObserver((es) => es.forEach((en) => {
+        if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+      }), { threshold: 0.05 });
+    }
+    this._vio.observe(el);
+  }
+
+  // ---------- reveals inside About / Contact ----------
+  // Reveals replay every time a page is entered: reset, then observe once the page has landed.
+  _enterPanel(el, isScroller) {
+    if (!el) return;
+    if (this._io) this._io.disconnect();
+    el.querySelectorAll('.rv').forEach((n) => n.classList.remove('in'));
+    clearTimeout(this._revealT);
+    this._revealT = setTimeout(() => {
+      // Contact is a single screen: everything on it is in view, so reveal it all straight away (no observer that could miss it)
+      if (!isScroller) { el.querySelectorAll('.rv').forEach((n) => n.classList.add('in')); return; }
+      this._io = new IntersectionObserver((es) => es.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); this._io.unobserve(en.target); }
+      }), { root: isScroller ? el : null, threshold: 0.12 });
+      el.querySelectorAll('.rv').forEach((n) => this._io.observe(n));
+    }, this._reduced ? 0 : 650);
+  }
+
+  // ---------- navigation ----------
+  _go(view) {
+    if (view === this.state.view) return;
+    const lastView = view === 'menu' ? this.state.view : view;
+    this.setState({ view, lastView });
+    if (view === 'about' && this._about) { this._about.scrollTop = 0; this._enterPanel(this._about, true); }
+    // Contact reveal is driven by state, so a re-render can never wipe it
+    clearTimeout(this._contactT);
+    if (view === 'contact') { this.setState({ contactIn: '' }); this._contactT = setTimeout(() => this.setState({ contactIn: 'in' }), this._reduced ? 0 : 650); }
+    else if (view !== 'menu') this.setState({ contactIn: '' });
+  }
+  // Click a work: the others drop away, the work itself grows to the full width of the screen —
+  // the exact spot the project page shows it — and the page takes over without a cut.
+  _openProject(e, c, j) {
+    if (this._moved) { e.preventDefault(); return; }
+    if (this._navigating) return;
+    const a = e.currentTarget;
+    const media = a.querySelector('.media');
+    const vid = media.querySelector('video');
+    const t = vid ? (vid.currentTime || 0) : 0;
+    // the clone starts from the exact frame on screen, so it never shows an empty (grey) box while its video loads
+    let poster = '';
+    if (vid && vid.videoWidth) { try { const cv = document.createElement('canvas'); cv.width = Math.min(1600, vid.videoWidth); cv.height = Math.round(cv.width * vid.videoHeight / vid.videoWidth); cv.getContext('2d').drawImage(vid, 0, 0, cv.width, cv.height); poster = cv.toDataURL('image/jpeg', .85); } catch (err) { poster = ''; } }
+    e.preventDefault();
+    if (this._reduced) { this.setState({ caseSlug: c.slot.replace('p-', ''), caseT: null, caseOp: 1 }); return; }
+    this._vel = 0; this._target = this._cur;
+    const r = media.getBoundingClientRect();
+    const W = window.innerWidth;
+    // grows to the full width, whole image, no crop — a tall (portrait) piece grows only as far as the screen height, centred
+    const arC = r.width / r.height, Hh = window.innerHeight;
+    const CW = Math.min(W, 1440);            // project pages are capped at 1440px on very large screens
+    let tw = CW - 32, tl = (W - CW) / 2 + 16;
+    if (arC < 1) { tw = Math.min(CW - 32, (Hh - 80) * arC); tl = (W - tw) / 2; }
+    const th = tw * (r.height / r.width);
+    this.setState({
+      leaving: j,
+      expand: { src: c.img || ('./videos/' + c.slot + '.mp4'), video: !c.img, poster, t, from: [r.left, r.top, r.width, r.height], to: [tl, 60, tw, th], open: false },
+    });
+    // 1) the other works leave first … 2) only then the chosen one grows
+    clearTimeout(this._growT);
+    this._growT = setTimeout(() => this.setState((s) => ({ expand: s.expand && { ...s.expand, open: true } })), 1000);
+    this._tween = setTimeout(() => {
+      this.setState({ caseSlug: c.slot.replace('p-', ''), caseT: t + 2.2, caseOp: 1 });
+      // keep the clone on top until the page's own hero is really painted (no blink / jump)
+      const t0 = Date.now();
+      const swap = () => {
+        const m = this._caseLayer && this._caseLayer.querySelector('.cs .clip img, .cs .clip video');
+        const ready = m && (m.tagName === 'IMG' ? (m.complete && m.naturalWidth > 0) : m.readyState >= 2);
+        if (!ready && Date.now() - t0 < 2500) { this._tween2 = setTimeout(swap, 60); return; }
+        this._tween2 = setTimeout(() => this.setState({ expand: null }), 250);
+      };
+      this._tween2 = setTimeout(swap, 200);
+    }, 1000 + 1200);
+    // warm the hero image so it is decoded before the swap
+    if (c.img) { try { const im = new Image(); im.src = c.img; if (im.decode) im.decode().catch(() => {}); } catch (err) {} }
+  }
+
+  // Leave a project: it fades, and the works rise back into the carousel.
+  _closeCase(after) {
+    if (!this.state.caseSlug) { if (after) after(); return; }
+    this.setState({ caseOp: 0 });
+    clearTimeout(this._closeT);
+    this._closeT = setTimeout(() => {
+      this.setState({ caseSlug: null, caseT: null, leaving: null, expand: null, caseOp: 1 });
+      if (after) after();
+    }, this._reduced ? 0 : 500);
+  }
+  // Exact reverse of opening: the work shrinks back into its card first, then the others rise back in.
+  _reverseCase() {
+    const j = this.state.leaving;
+    const hero = this._caseLayer && this._caseLayer.querySelector('.cs .clip');
+    const card = j != null && this._track ? this._track.children[j] : null;
+    if (this._reduced || !hero || !card) { this._closeCase(); return; }
+    const media = card.querySelector('.media');
+    const fromR = hero.getBoundingClientRect();
+    const toR = media.getBoundingClientRect();
+    const drop = this._geo ? 0 : 0;
+    const dy = (parseFloat((card.style.transform.match(/,\s*(-?[\d.]+)px/) || [])[1]) || 0) + drop; // the card is still dropped
+    const hv = hero.querySelector('video');
+    const t = hv ? (hv.currentTime || 0) : 0;
+    const src = (hero.querySelector('video, img') || {}).getAttribute ? hero.querySelector('video, img').getAttribute('src') : '';
+    clearTimeout(this._closeT); clearTimeout(this._tween); clearTimeout(this._tween2); clearTimeout(this._growT);
+    this.setState({
+      expand: { src, video: !!hv, t, from: [toR.left, toR.top - dy, toR.width, toR.height], to: [fromR.left, fromR.top, fromR.width, fromR.height], open: true },
+      caseOp: 0,
+    });
+    // 1) shrink back into the card
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState((s) => ({ expand: s.expand && { ...s.expand, open: false } }))));
+    this._closeT = setTimeout(() => this.setState({ caseSlug: null, caseT: null }), 450);
+    // 2) the card is home: hand back to the real card, and the others rise in
+    this._tween = setTimeout(() => {
+      this.setState({ expand: null, leaving: null, returning: j, caseOp: 1 });
+      this._tween2 = setTimeout(() => this.setState({ returning: null }), 2200);
+    }, 1200);
+  }
+  _switchCase(slug) {
+    this.setState({ caseOp: 0, switching: true });
+    clearTimeout(this._closeT); clearTimeout(this._switchT);
+    this._closeT = setTimeout(() => {
+      this.setState({ caseSlug: null }, () => {
+        this.setState({ caseSlug: slug, caseT: null, caseOp: 1 });
+        if (this._caseLayer) this._caseLayer.scrollTop = 0;
+        this._switchT = setTimeout(() => this.setState({ switching: false }), 600);
+      });
+    }, this._reduced ? 0 : 450);
+  }
+
+  // ---------- clock / time travel ----------
+  _angleHour(e, el) {
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    let deg = Math.atan2(dx, -dy) * 180 / Math.PI; if (deg < 0) deg += 360;
+    // a regular clock face: 12 at the top, 15 on the right, 18 at the bottom, 21 on the left.
+    // The face shows 12 hours, so take whichever of the two matching hours is closer to the time shown now.
+    const h12 = deg / 30, cur = this._hour();
+    const d = (h) => { const x = Math.abs(h - cur) % 24; return Math.min(x, 24 - x); };
+    return d(h12) <= d(h12 + 12) ? h12 : h12 + 12;
+  }
+  _tweenTo(target) {
+    const from = this._hour();
+    let diff = target - from; if (diff > 12) diff -= 24; if (diff < -12) diff += 24;
+    const t0 = performance.now(), dur = this._reduced ? 1 : 600;
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const step = () => {
+      const t = Math.min(1, (performance.now() - t0) / dur);
+      this.setState({ override: (from + diff * ease(t) + 24) % 24 });
+      if (t < 1) this._tweenRaf = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(this._tweenRaf); step();
+  }
+
+  // ---------- render values ----------
+  _words(text, base, step) {
+    return text.split(' ').map((t, i) => ({ t, d: (base + i * step).toFixed(2) + 's' }));
+  }
+  renderVals() {
+    const { w, h, view, intro } = this.state;
+    const mobile = w < 700;
+    const projects = this._projects();
+    const n = projects.length;
+
+    // carousel geometry (4 columns, 16px margin, 8px gutter — like the reference)
+    // every card shares one height; its width follows the image / video's own ratio
+    const gap = 16; // same as the space under the carousel
+    let cardH = Math.round(mobile ? w * 0.62 : Math.min(560, Math.max(240, w * 0.38)));
+    const maxH = h - 64 - 56 - 20 - 72;
+    if (cardH > maxH) cardH = Math.max(160, maxH);
+    const ws = projects.map((p) => Math.round(cardH * (this.state.aspects[p.slot] || p.ar)));
+    const off = []; let acc = 0;
+    ws.forEach((cw) => { off.push(acc); acc += cw + gap; });
+    const cardW = Math.round(acc / n - gap);
+    this._geo = { cardW, gap, n, W: acc, w, ws, off };
+    const leaving = this.state.leaving; const exp = this.state.expand; const returning = this.state.returning;
+    if (!this._parFns) this._parFns = [];
+    const cards = [];
+    for (let k = 0; k < 3; k++) {
+      projects.forEach((p, i) => {
+        const j = k * n + i;
+        if (!this._parFns[j]) this._parFns[j] = (el) => { (this._pars || (this._pars = []))[j] = el; };
+        const pos = (j - n + n) % (n * 3); // copy 2 starts the visible window
+        const visIdx = j - n;
+        const inView = k === 1 && off[i] < w;
+        cards.push({
+          key: j,
+          name: p.name, category: p.category, href: p.href,
+          aria: p.name + ', ' + p.category,
+          tab: k === 1 ? 0 : -1,
+          hasVideo: !p.img, hasImg: !!p.img,
+          videoSrc: p.img ? '' : './videos/' + p.slot + '.mp4',
+          imgSrc: p.img || '',
+          cw: ws[i],
+          imgRef: (el) => { if (el && el.complete && el.naturalWidth) this._setAspect(p.slot, el.naturalWidth / el.naturalHeight); },
+          imgLoad: (e) => this._setAspect(p.slot, e.currentTarget.naturalWidth / e.currentTarget.naturalHeight),
+          parRef: this._parFns[j],
+          videoRef: (el) => this._videoRef(el, p.slot),
+          open: (e) => this._openProject(e, p, j),
+          dropClass: leaving != null && leaving !== j ? 'drop' : (returning != null && returning !== j ? 'rise' : ''),
+          mediaVis: leaving === j && exp ? 'hidden' : 'visible',
+          introTf: leaving != null && leaving !== j ? 'translate3d(0,' + Math.round(cardH + 140) + 'px,0)'
+            : (intro >= 2 || !inView ? 'translate3d(0,0,0)' : 'translate3d(0,' + Math.round(cardH * 0.18) + 'px,0)'),
+          introClip: intro >= 2 || !inView ? 'inset(-12px -12px 0px -12px)' : 'inset(100% -12px 0px -12px)',
+          delay: returning != null && leaving == null ? (Math.max(0, 5 - Math.max(0, Math.min(5, Math.abs(j - returning) - 1))) * 0.06).toFixed(2) + 's' : leaving != null ? (Math.max(0, Math.min(5, Math.abs(j - leaving) - 1)) * 0.06).toFixed(2) + 's' : (intro >= 3 ? '0s' : (inView ? (0.12 * i).toFixed(2) + 's' : '0s')),
+        });
+        void pos;
+      });
+    }
+
+    // theme
+    const hr = this._hour();
+    const th = this._theme(hr);
+    const hh = Math.floor(hr) % 24, mm = Math.floor((hr - Math.floor(hr)) * 60);
+
+    // panels: home / about / contact, or spread out as covers in the menu
+    const order = { home: 0, about: 1, contact: 2 };
+    const active = view === 'menu' ? -1 : order[view];
+    const panelStyle = (i) => {
+      if (view === 'menu') {
+        const pad = mobile ? 16 : w * 0.07, g2 = mobile ? 8 : w * 0.025;
+        const visW = (w - pad * 2 - g2 * 2) / 3;
+        const s = mobile ? 0.5 : 0.66;
+        const clipR = Math.max(0, w - visW / s);
+        const x = pad + i * (visW + g2), y = (h - h * s) / 2 + 12;
+        return 'transform: translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s + '); clip-path: inset(0px ' + clipR.toFixed(1) + 'px 0px 0px);';
+      }
+      if (i === active) return 'transform: translate3d(0px,0px,0) scale(1); clip-path: inset(0px 0px 0px 0px);';
+      if (i < active) return 'transform: translate3d(' + (-w * 1.25).toFixed(0) + 'px,0px,0) scale(1.15); clip-path: inset(0px 0px 0px 0px);';
+      return 'transform: translate3d(' + (w * 1.02).toFixed(0) + 'px,0px,0) scale(1); clip-path: inset(0px ' + (w * 0.6).toFixed(0) + 'px 0px 0px);';
+    };
+    const z = (i) => (i === active ? 3 : (view === 'menu' ? 2 : 1));
+    const hidden = (i) => (view !== 'menu' && i !== active ? 'true' : 'false');
+
+    const headSize = mobile ? 40 : Math.round(Math.min(84, Math.max(48, w * 0.05)));
+
+    return {
+      w, h, cardW, cardH, cards,
+      bg: th.bg, fg: th.fg, tile: th.tile, stage: th.stage, mediaB: th.mediaB, sel: th.sel, imgOv: th.imgOv,
+      menuClass: view === 'menu' ? 'menu-on' : '',
+      rootTouch: view === 'home' && !this.state.caseSlug && !this.state.expand ? 'none' : 'auto',
+      menuOpen: view === 'menu' ? 'true' : 'false',
+      menuLabel: view === 'menu' ? 'Close' : 'Menu',
+      p0: panelStyle(0), p1: panelStyle(1), p2: panelStyle(2),
+      z0: z(0), z1: z(1), z2: z(2),
+      hide0: hidden(0), hide1: hidden(1), hide2: hidden(2),
+      coverOp: view === 'menu' ? 1 : 0,
+      coverOn: view === 'menu' ? 'on' : '',
+      coverH0: Math.round(h * 0.42),
+      hitTab: view === 'menu' ? 0 : -1,
+      uiOp: intro >= 2 ? 1 : 0,
+      uiY: intro >= 2 ? 0 : -10,
+      uiY2: intro >= 2 ? 0 : 10,
+      loaderVis: intro >= 1 ? 'hidden' : 'visible',
+      loaderY: intro >= 1 ? '-110%' : '0%',
+      loaderLineS: intro >= 1 ? 0 : 1,
+      loaderPct: (Math.min(n, Object.keys(this.state.aspects).length) / n).toFixed(3),
+      dragHint: mobile ? 'Swipe' : 'Scroll or drag',
+      headSize,
+      talkSize: mobile ? 72 : Math.round(Math.min(220, w * 0.15)),
+      aboutCols: mobile ? 1 : 4,
+      aboutTextCol: mobile ? 'auto' : '3 / span 2',
+      contactCols: mobile ? 2 : 4,
+      indent: '0px', // the closing line sits on the photo's column
+      aboutWords: this._words('Multidisciplinary UX/UI designer, drawn to motion, precise typography, and ideas translated into simple, clear experiences.', 0.15, 0.035),
+      openWords: this._words('always open to new collaborations and projects', 0, 0.04),
+      talkLetters: "let's talk".split('').map((t, i) => ({ t, d: (0.1 + i * 0.045).toFixed(3) + 's' })),
+      timeHH: String(hh).padStart(2, '0'), timeMM: String(mm).padStart(2, '0'),
+      hourNow: Math.round(hr * 10) / 10,
+      dialDeg: ((hr % 12) * 30).toFixed(2),
+      traveling: this.state.override != null,
+      notTraveling: this.state.override == null,
+      expanding: !!exp,
+      flyL: exp ? (exp.open ? exp.to : exp.from)[0].toFixed(1) : 0,
+      flyT: exp ? (exp.open ? exp.to : exp.from)[1].toFixed(1) : 0,
+      flyW: exp ? (exp.open ? exp.to : exp.from)[2].toFixed(1) : 0,
+      flyH: exp ? (exp.open ? exp.to : exp.from)[3].toFixed(1) : 0,
+      flySrc: exp ? exp.src : '', flyPoster: (exp && exp.poster) || '', flyVideo: !!(exp && exp.video), flyImg: !!(exp && !exp.video),
+      flyVideoRef: (el) => { if (!el || el._fly) return; el._fly = true; el.muted = true; try { el.currentTime = (this.state.expand && this.state.expand.t) || 0; } catch (err) {} el.play().catch(() => {}); },
+      metaOp: this.state.leaving != null ? 0 : (intro >= 2 ? 1 : 0),
+      metaFade: this.state.leaving != null ? '.35s ease 0s' : (this.state.returning != null ? '.8s ease 1.1s' : '.9s ease .7s'),
+      leavingClass: this.state.leaving != null ? 'leaving' : '',
+      returningClass: this.state.returning != null ? 'returning' : '',
+
+      trackRef: (el) => { if (el) this._track = el; },
+      viewportRef: (el) => this._setViewport(el),
+      counterRef: (el) => { if (el) this._counter = el; },
+      workCount: String(this._projects().length).padStart(2, '0'),
+      progressRef: (el) => { if (el) this._progress = el; },
+      aboutRef: (el) => { if (el) this._about = el; },
+      contactRef: (el) => { if (el && !this._contact) { this._contact = el; } },
+      contactIn: this.state.contactIn || (this.state.view === 'menu' ? 'in' : ''),
+
+      toggleMenu: () => { if (this.state.caseSlug) { this._closeCase(() => this._go('menu')); return; } this._go(this.state.view === 'menu' ? this.state.lastView : 'menu'); },
+      goHome: () => { if (this.state.caseSlug) { this._reverseCase(); return; } this._go('home'); },
+      goAbout: () => this._go('about'),
+      goContact: () => { if (this.state.caseSlug) { this._closeCase(() => this._go('contact')); return; } this._go('contact'); },
+      caseOn: !!this.state.caseSlug,
+      caseSlug: this.state.caseSlug || 'locus',
+      caseT: this.state.caseT == null ? null : this.state.caseT,
+      caseAr: (() => { const pr = this._projects().find((q) => q.slot === 'p-' + (this.state.caseSlug || '')); const r = pr && (this.state.aspects[pr.slot] || pr.ar); return r ? r.toFixed(4) + ' / 1' : ''; })(),
+      caseOp: this.state.caseOp == null ? 1 : this.state.caseOp,
+      switchCover: !!this.state.switching,
+      caseLayerRef: (el) => { if (el) this._caseLayer = el; },
+      nextCase: (slug) => this._switchCase(slug),
+      resetTime: () => { cancelAnimationFrame(this._tweenRaf); const now = new Date(); this._tweenTo(now.getHours() + now.getMinutes() / 60); setTimeout(() => this.setState({ override: null }), 650); },
+      ringDown: (e) => { const el = e.currentTarget; try { el.setPointerCapture(e.pointerId); } catch (err) {} this._ringDrag = true; this._ringMoved = false; this._tweenTo(this._angleHour(e, el)); },
+      ringMove: (e) => { if (!this._ringDrag) return; this._ringMoved = true; cancelAnimationFrame(this._tweenRaf); this.setState({ override: this._angleHour(e, e.currentTarget) }); },
+      ringUp: () => { this._ringDrag = false; },
+      ringKey: (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); this.setState({ override: (this._hour() + 0.5) % 24 }); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); this.setState({ override: (this._hour() + 23.5) % 24 }); }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
