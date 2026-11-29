@@ -490,7 +490,7 @@ class Component extends DCLogic {
     if (view === 'about' && this._about) { this._about.scrollTop = 0; this._enterPanel(this._about, true); }
     // Contact reveal is driven by state, so a re-render can never wipe it
     clearTimeout(this._contactT);
-    if (view === 'contact') { this.setState({ contactIn: '' }); this._contactT = setTimeout(() => this.setState({ contactIn: 'in' }), this._reduced ? 0 : 650); }
+    if (view === 'contact') { if (this.state.contactIn) this.setState({ contactIn: '' }); this._contactT = setTimeout(() => this.setState({ contactIn: 'in' }), this._reduced ? 0 : 520); }
     else if (view !== 'menu') this.setState({ contactIn: '' });
   }
   // Click a work: the others drop away, the work itself grows to the full width of the screen —
@@ -750,7 +750,7 @@ class Component extends DCLogic {
       progressRef: (el) => { if (el) this._progress = el; },
       aboutRef: (el) => { if (el) this._about = el; },
       contactRef: (el) => { if (el && !this._contact) { this._contact = el; } },
-      contactIn: this.state.contactIn || (this.state.view === 'menu' ? 'in' : ''),
+      contactIn: this.state.contactIn || '',
 
       toggleMenu: () => { if (this.state.caseSlug) { this._closeCase(() => this._go('menu')); return; } this._go(this.state.view === 'menu' ? this.state.lastView : 'menu'); },
       goHome: () => { if (this.state.caseSlug) { this._reverseCase(); return; } this._go('home'); },
